@@ -12,6 +12,7 @@ Measures (2018 and 2021 canopy maps):
 Also reports street name / from-to of the nearest road segment and QA distances.
 """
 import glob
+import os
 import sys
 
 import geopandas as gpd
@@ -34,7 +35,8 @@ seg = gpd.read_file(f"{RAW}/road-segment/road-segment.geojson").to_crs(7855)
 
 canopy = {}
 for yr in (2018, 2021):
-    f = glob.glob(f"{RAW}/tree_canopies_{yr}_shp/**/*.shp", recursive=True)[0]
+    full = f"{RAW}/canopy_full/canopy_{yr}.geojson"   # complete layer; shapefile export is capped at 50,000
+    f = full if os.path.exists(full) else glob.glob(f"{RAW}/tree_canopies_{yr}_shp/**/*.shp", recursive=True)[0]
     canopy[yr] = gpd.read_file(f, bbox=bbox).to_crs(7855).geometry.union_all()
 
 
