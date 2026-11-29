@@ -1,3 +1,4 @@
 node_modules/
 melbourne_data/
 analysis/output/**/*.parquet
+city_data/
