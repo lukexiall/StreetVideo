@@ -34,7 +34,7 @@ print("footpath pieces:", len(pieces), flush=True)
 seg = gpd.read_file(f"{RAW}/road-segment/road-segment.geojson").to_crs(7855)
 
 canopy = {}
-for yr in (2018, 2021):
+for yr in (2011, 2018, 2021):
     full = f"{RAW}/canopy_full/canopy_{yr}.geojson"   # complete layer; shapefile export is capped at 50,000
     f = full if os.path.exists(full) else glob.glob(f"{RAW}/tree_canopies_{yr}_shp/**/*.shp", recursive=True)[0]
     canopy[yr] = gpd.read_file(f, bbox=bbox).to_crs(7855).geometry.union_all()
@@ -61,7 +61,7 @@ for _, r in s.iterrows():
            "dist_to_segment_m": round(sg.geometry.distance(p), 1)}
     same_seg = piece.intersection(seg_zone)
     row["fp_area_sameside_segment_m2"] = round(same_seg.area, 0)
-    for yr in (2018, 2021):
+    for yr in (2011, 2018, 2021):
         row[f"fp_sameside_segment_{yr}"] = pct(same_seg, yr)
         for rad in (25, 50):
             row[f"fp_sameside_{rad}m_{yr}"] = pct(piece.intersection(p.buffer(rad)), yr)
