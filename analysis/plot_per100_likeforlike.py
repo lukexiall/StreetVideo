@@ -25,7 +25,7 @@ ROWS = [("Main shopping street", "Melbourne", "Melbourne Bourke St Mall (2022+)"
         ("Busy city streets", "Sydney", "Sydney CBD (4 sensors)", None),
         ("Busy city streets", "Brisbane", "Brisbane Edward/Charlotte St", None)]
 T = {"en": dict(font="DejaVu Sans", title="Same kind of street, above 35 °C: of every 100 people who usually walk here…",
-                grp={"Main shopping street": "Main shopping street", "Busy city streets": "Busy city streets"},
+                grp={"Main shopping street": "Main pedestrian shopping streets", "Busy city streets": "Busy CBD main streets"},
                 city={"Melbourne": "Melbourne", "Sydney": "Sydney", "Brisbane": "Brisbane"},
                 still="{} still walk", lost="{} stay home",
                 note="Each street is compared with itself on cooler days (below 25 °C), same month, weekday and hour. 2022 onwards."),

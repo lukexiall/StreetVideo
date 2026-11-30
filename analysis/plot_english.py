@@ -72,11 +72,11 @@ d = pd.read_csv(f"{A}/cities/like_for_like_bands.csv")
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(14, 6), sharey=True)
 bands_plot(a1, [(d[d.group == "Melbourne Bourke St Mall (2022+)"], "Melbourne Bourke St Mall (2)", BLUE),
                 (d[d.group == "Brisbane Queen St Mall"], "Brisbane Queen St Mall (6)", AQUA)])
-a1.set_title("Main CBD shopping malls", loc="left", color=INK, fontsize=15, fontweight="bold")
+a1.set_title("Main pedestrian shopping streets", loc="left", color=INK, fontsize=15, fontweight="bold")
 bands_plot(a2, [(d[d.group == "Melbourne busy CBD streets (2022+)"], "Melbourne busy CBD streets (28)", BLUE),
                 (d[d.group == "Sydney CBD (4 sensors)"], "Sydney CBD (4)", ORANGE),
                 (d[d.group == "Brisbane Edward/Charlotte St"], "Brisbane Edward/Charlotte St (1)", AQUA)], ylabel=False)
-a2.set_title("Busy CBD commercial streets", loc="left", color=INK, fontsize=15, fontweight="bold")
+a2.set_title("Busy CBD main streets", loc="left", color=INK, fontsize=15, fontweight="bold")
 save(fig, "fig_like_for_like.png")
 
 # 3. Melbourne trend (balanced panel)
