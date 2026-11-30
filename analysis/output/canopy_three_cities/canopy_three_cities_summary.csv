@@ -1,0 +1,7 @@
+city,tree_group,sensors,mean_loss,mean_tree
+Brisbane,<10% trees,13,6.7,0.9
+Brisbane,>=10% trees,2,4.7,15.0
+Melbourne,<10% trees,67,12.7,2.5
+Melbourne,>=10% trees,33,13.7,27.5
+Sydney,<10% trees,2,1.4,0.5
+Sydney,>=10% trees,2,4.1,28.0
