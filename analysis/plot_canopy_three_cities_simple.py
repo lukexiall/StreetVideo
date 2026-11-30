@@ -20,7 +20,9 @@ s = d.groupby(["city", "grp"]).agg(n=("sensor", "size"), loss=("heat_loss_pct", 
 if len(sys.argv) > 3:
     mel = pd.read_csv(sys.argv[3])
     s = pd.concat([s[s.city != "Melbourne"], mel[["city", "grp", "n", "loss"]]], ignore_index=True)
-cities = ["Melbourne", "Sydney", "Brisbane"]
+# optional 4th argument: comma-separated cities to show (e.g. "Sydney,Brisbane")
+cities = sys.argv[4].split(",") if len(sys.argv) > 4 else ["Melbourne", "Sydney", "Brisbane"]
+SUFFIX = "" if "Melbourne" in cities else "_syd_bne"
 font_manager.fontManager.addfont("/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc")
 INK, MUTED, GRID = "#191919", "#666666", "#e5e5e5"
 COL = {"few": "#b6d5f8", "more": "#1757ac"}
@@ -49,7 +51,7 @@ for lang, L in T.items():
     ax.set_xticks(x)
     ax.set_xticklabels([L["city"][c] for c in cities], color=INK, fontsize=15)
     ax.set_ylabel(L["y"], color=MUTED, fontsize=13)
-    ax.set_ylim(0, 18)
+    ax.set_ylim(0, 18 if "Melbourne" in cities else 10)
     ax.legend(frameon=False, loc="upper right")
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -60,6 +62,9 @@ for lang, L in T.items():
     ax.tick_params(colors=MUTED, length=0)
     fig.text(0.01, 0.015, L["note"], color=MUTED, fontsize=10.5, wrap=True)
     fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(f"{OUT}/canopy_three_cities_simple_{lang}.png", dpi=200, facecolor="white")
+    if SUFFIX:
+        fig.texts[-1].set_text({"en": "Tree cover from satellite (10 m pixels), which misses many street trees. Very few sensors in the 'more trees' group, so no conclusion is possible.",
+                                "zh": "树木覆盖来自卫星图（10 米格子），很多行道树拍不出来。“树多”的传感器太少，无法下结论。"}[lang])
+    fig.savefig(f"{OUT}/canopy_three_cities_simple{SUFFIX}_{lang}.png", dpi=200, facecolor="white")
     plt.close(fig)
 print(s.round(1).to_string(index=False))
