@@ -114,7 +114,7 @@ log("C2", "network: total of all sensors, extreme-heat hour", t.Estimate, t["Std
 
 # ---- C3 placebo: tomorrow's heat ---------------------------------------------------------------
 lead = ww.set_index("dt")
-lead_heat = ((lead.temperature_2m > lead.p90) & lead.dt.dt.month.isin(cl.WARM)).astype(int)
+lead_heat = ((lead.temperature_2m > lead.p90) & lead.index.month.isin(cl.WARM)).astype(int)
 c["heat_tomorrow"] = (c.dt + pd.Timedelta(hours=24)).map(lead_heat).fillna(0).astype(int)
 pl = c[c.heat == 0]
 pl = matched(pl, "heat_tomorrow")
