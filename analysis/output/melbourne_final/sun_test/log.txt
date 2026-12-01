@@ -1,0 +1,15 @@
+extreme-heat hours: 2309; direct radiation tertile cuts [370. 666.] W/m2; mean cloud cover by tertile:
+  cloudy: 771 hours, direct radiation 176 W/m2, cloud 66%, temp 28.6 degC
+  partly: 768 hours, direct radiation 520 W/m2, cloud 44%, temp 32.4 degC
+  sunny: 770 hours, direct radiation 797 W/m2, cloud 29%, temp 34.0 degC
+cloudy  shaded   5.3%  bare   7.3%  gap  2.0 pts  p=0.0146
+partly  shaded  10.5%  bare  14.2%  gap  3.7 pts  p=0.0010
+sunny   shaded  16.3%  bare  20.4%  gap  4.1 pts  p=0.0870
+sunny minus cloudy bare penalty: -2.9 log-points, p = 0.3868
+continuous: extra bare penalty per +100 W/m2 direct radiation in heat = -0.50 log-pts, p = 0.3431
+saved
+temp-adjusted cloudy  bare penalty  -2.3 log-pts p=0.0018
+temp-adjusted partly  bare penalty  -4.0 log-pts p=0.0007
+temp-adjusted sunny   bare penalty  -4.5 log-pts p=0.0861
+temp-adjusted: extra bare penalty per +1 degC within extreme heat -0.29 log-pts p=0.2082
+temp-adjusted sunny minus cloudy: -2.1 log-pts p=0.4489
