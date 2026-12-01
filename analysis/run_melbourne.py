@@ -53,6 +53,12 @@ STEPS = [
     ("Within-sensor canopy change 2011-2021",
      lambda: run(PY + ["analysis/model_canopy_change.py", RAW, f"{OUT}/sensor_inventory.csv", f"{OUT}/footpath_canopy.csv",
                        f"{OUT}/melbourne_final"])),
+    ("Checks: threshold, displacement, placebo, temperature, subgroups",
+     lambda: run(PY + ["analysis/melbourne_checks.py", RAW, f"{OUT}/sensor_inventory.csv", f"{OUT}/footpath_canopy.csv",
+                       f"{OUT}/melbourne_final/checks"])),
+    ("When shade helps most (by time and temperature)",
+     lambda: run(PY + ["analysis/shade_when.py", RAW, f"{OUT}/sensor_inventory.csv", f"{OUT}/footpath_canopy.csv",
+                       f"{OUT}/melbourne_final/shade_when"])),
 ]
 
 if __name__ == "__main__":
