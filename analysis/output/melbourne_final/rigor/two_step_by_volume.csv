@@ -1,0 +1,5 @@
+volume_quartile,median_shaded,median_bare,count_shaded,count_bare,volume_range
+Q1 quietest,-10.2,-18.6,17,8,10-190
+Q2,-12.8,-15.1,15,10,197-446
+Q3,-8.2,-12.5,18,7,448-833
+Q4 busiest,-13.0,-11.4,15,10,842-2822

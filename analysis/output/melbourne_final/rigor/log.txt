@@ -1,0 +1,41 @@
+rows 809376, sensors 100, streets 43, bare (2021) 35, sensors whose bare status changes over time 5
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+A A two-way FE: heat x bare                                         -3.58 [ -6.20,  -0.96] p=0.0073
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+A A two-way FE: heat x bare, + 5D & building shade                  -3.34 [ -5.90,  -0.78] p=0.0105
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+A two-way FE: heat x canopy per 10 pts, + 5D                         0.56 [ -0.00,   1.13] p=0.0501
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+B time-matched canopy (2011/2018/2021): heat x bare                 -3.67 [ -6.26,  -1.08] p=0.0054
+B time-matched canopy, 2009-2014 only (sensors 24)                  -4.12 [ -8.52,   0.27] p=0.0660
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 11 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+B time-matched canopy, 2015-2019 only (sensors 46)                  -3.47 [ -8.28,   1.35] p=0.1587
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 5 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+B time-matched canopy, 2022-2026 only (sensors 100)                 -3.57 [ -6.24,  -0.91] p=0.0086
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+C apparent temperature P90: heat x bare (two-way FE)                -2.86 [ -5.40,  -0.32] p=0.0274
+C apparent temperature P90: main heat effect (matched)             -11.16 [-13.60,  -8.72] p=0.0000
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 16 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+D two-way FE, SE clustered by street + date                         -3.58 [ -6.25,  -0.91] p=0.0085
+D two-step: per-sensor heat effect on bare (n=100), robust SE       -1.68 [ -3.99,   0.62] p=0.1521
+D two-step: permutation test (10,000 reshuffles of bare)            -1.68 [ -3.99,   0.62] p=0.1884
+per-sensor heat effects: median -11.7 log-pts; bare median -12.8, shaded median -11.1
+             test  gap_points  p_gap  q_BH
+        all hours       3.502  0.006 0.025
+          weekday       3.131  0.010 0.025
+          weekend       4.088  0.011 0.025
+    morning 08-11       1.193  0.083 0.107
+     midday 12-15       4.411  0.016 0.029
+  afternoon 16-18       3.772  0.001 0.009
+       25-30 degC       0.930  0.210 0.210
+       30-35 degC       3.449  0.031 0.047
+35 degC and above       3.491  0.160 0.180
+saved
