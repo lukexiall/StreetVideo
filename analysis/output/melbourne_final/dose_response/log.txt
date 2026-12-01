@@ -1,0 +1,10 @@
+22-24  hours  2394  shaded   -0.3  bare   -0.8  p_gap=0.404
+24-26  hours  1851  shaded   -2.1  bare   -2.6  p_gap=0.466
+26-28  hours  1416  shaded   -4.2  bare   -5.5  p_gap=0.122
+28-30  hours  1068  shaded   -7.7  bare   -9.0  p_gap=0.200
+30-32  hours   789  shaded  -11.4  bare  -14.4  p_gap=0.054
+32-34  hours   571  shaded  -14.8  bare  -18.7  p_gap=0.013
+34-36  hours   287  shaded  -21.7  bare  -25.6  p_gap=0.071
+36-38  hours   182  shaded  -27.3  bare  -30.9  p_gap=0.133
+38-    hours   154  shaded  -35.6  bare  -39.3  p_gap=0.185
+saved
