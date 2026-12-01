@@ -154,3 +154,9 @@ for var, levels in [("weekend", [0, 1]), ("tod", ["morning 08-11", "midday 12-15
 
 pd.DataFrame(res).to_csv(f"{OUT}/checks_summary.csv", index=False)
 print("saved", OUT)
+
+# ---- C3b placebo controlling for today's temperature (heatwave days cluster) ------------------
+pl = pl.assign(t_band=pd.cut(pl.temperature_2m, [-50, 20, 25, 28, 31, 60], labels=["lt20", "20_25", "25_28", "28_31", "ge31"]).astype(str))
+t = pf.fepois(f"count ~ heat_tomorrow + i(t_band, ref='lt20') + {CTRL} | stratum", data=pl, vcov=VC).tidy().loc["heat_tomorrow"]
+log("C3", "placebo, controlling for today's temperature band", t.Estimate, t["Std. Error"], t["Pr(>|t|)"])
+pd.DataFrame(res).to_csv(f"{OUT}/checks_summary.csv", index=False)
