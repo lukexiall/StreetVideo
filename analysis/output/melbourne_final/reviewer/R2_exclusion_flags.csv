@@ -1,0 +1,101 @@
+location_id,sensor_desc,E1_transport,E2_covered_or_structure,canopy
+1,Bourke Street Mall (North),False,True,5.1
+2,Bourke Street Mall (South),False,True,6.3
+3,Melbourne Central,False,False,61.9
+4,Town Hall (West),False,False,49.5
+5,Princes Bridge,True,True,31.3
+6,Flinders Underpass - Myki Barriers,True,True,31.3
+8,Webb Bridge,True,True,6.5
+9,Southern Cross Station,True,True,7.1
+10,Victoria Point,False,False,34.8
+11,Docklands Waterfront City Building Side,False,False,0.4
+12,New Quay,False,False,3.6
+14,Sandridge Bridge,True,True,7.4
+17,Collins Place (South),False,False,33.4
+18,Collins Place (North),False,False,46.2
+19,Chinatown-Swanston St (North),False,False,39.6
+20,Chinatown-Lt Bourke St (South),False,False,0.0
+21,155-161 Russell Street,False,False,0.0
+23,Spencer St-Collins St (South),False,False,34.0
+24,Spencer St-Collins St (North),False,False,44.8
+25,Melbourne Convention Exhibition Centre,False,False,0.0
+27,QV Market-Peel St,False,True,0.0
+29,St Kilda Rd-Alexandra Gardens,False,False,43.8
+30,Lonsdale St (South),False,False,63.6
+31,Lygon St (West),False,False,15.4
+35,Southbank Promenade,False,True,27.1
+36,Queen St (West),False,False,19.1
+37,Lygon St (East),False,False,55.1
+39,Alfred Place,False,False,2.5
+40,Lonsdale St-Spring St (West),False,False,12.9
+41,Flinders La-Swanston St (West),False,False,24.7
+42,Grattan St-Swanston St (West),False,False,26.0
+43,Monash Rd-Swanston St (West),False,False,11.0
+44,Tin Alley-Swanston St (West),False,False,57.0
+45,Little Collins St-Swanston St (East),False,False,58.5
+46,Pelham St (South),False,False,31.6
+47,Melbourne Central-Elizabeth St (East),False,False,24.1
+48,QVM-Queen St (East),False,True,0.8
+49,QVM-Therry St (South),False,True,20.9
+50,Faraday St-Lygon St (West),False,False,35.4
+51,QVM-Franklin St (North),False,True,2.0
+52,Elizabeth St-Lonsdale St (South),False,False,37.9
+53,Collins Street (North),False,False,33.1
+54,Lincoln-Swanston (West),False,False,7.6
+56,Lonsdale St - Elizabeth St (North),False,False,26.8
+58,Bourke St - Spencer St (North),False,False,8.7
+59,Building 80 RMIT,False,False,13.3
+61,RMIT Building 14,False,False,24.6
+62,La Trobe St (North),False,False,6.6
+63,231 Bourke St,False,False,40.5
+66,"QV2 Apartments, 300 Swanston Street",False,False,26.6
+67,Flinders Ln -Degraves St (South),False,True,0.3
+68,Flinders Ln -Degraves St (North),False,True,0.0
+69,Flinders Ln -Degraves St (Crossing),False,True,0.0
+70,Errol Street (East),False,False,0.0
+71,Westwood Place,False,False,47.4
+72,Flinders St- ACMI,False,False,20.4
+75,Spring St- Flinders st (West),False,False,21.7
+76,Macaulay Rd- Bellair St,False,False,14.3
+77,Harbour Esplanade (West) - Pedestrian path,False,False,7.1
+79,Flinders St (South),False,False,0.0
+84,Elizabeth St - Flinders St (East) - New footpath,False,False,0.0
+85,Macaulay Rd (North),False,False,12.1
+86,Queensberry St - Errol St (South),False,False,0.0
+87,Errol St (West),False,False,0.0
+107,Royal Mint 280 William St,False,False,25.9
+108,William St - Little Lonsdale St (West),False,False,20.9
+109,La Trobe St- William St (South),False,False,28.7
+117,114 Flinders Street Car Park Footpath,False,True,16.7
+118,114 Flinders Street Car Park Crossing,False,True,16.7
+123,Birrarung Marr East - Batman Ave Bridge Entry,True,True,0.0
+124,Birrarung Marr East - Batman Ave Bridge Entry,True,True,0.0
+130,I-Hub 892 Bourke Street,False,False,12.2
+131,I-Hub Corner of King Street and Flinders Street (2-6 King),False,False,54.9
+132,I-Hub Corner of King Street and Latrobe Street (317-335 King),False,False,22.2
+133,I-Hub Southern Cross Station - Lonsdale Street Entrance - South,True,True,0.1
+134,I-Hub Southern Cross Station - Bourke Street Entrance - North,True,True,1.4
+135,I-Hub Southern Cross Station - Bourke Street Entrance - South,True,True,0.0
+136,"COM Pole 1120 - Towards the City, Near Federation Square Bridge",True,True,38.5
+137,"COM Pole 2353 - Towards the city, NAB Building",False,False,7.1
+138,"COM Pole 1671 - Enterprize Park, Queens Bridge",True,True,12.6
+139,COM Pole 1647 - Sandridge Bridge Signal Box,True,True,15.6
+140,COM Pole 2837 - Boyd Park,False,False,8.1
+141,Awning of Nationwide Parking 474 Flinders Street,False,True,15.3
+142,Hamer Hall Entrance (COM Pole 1584),False,False,8.9
+143,"Mounted on Toilet - Spencer Street, Batman Park",False,True,17.9
+161,Birrarung Marr - COM - Pole 1109,False,False,24.0
+162,iHub 489 Elizabeth Street,False,False,39.0
+164,I-Hub 526 La Trobe Street (Footpath),False,False,42.1
+165,475 Spencer Street,False,False,32.9
+166,484 Spencer Street,False,False,32.1
+167,I-Hub 526 La Trobe Street (Crossing),False,False,15.1
+179,61-67 Power Street Southbank,False,False,13.3
+180,"Pumping Station No.2, 330 Macaulay Road",True,True,11.2
+181,368 Elizabeth Street,False,False,18.9
+182,163 King Street,False,False,24.4
+184,124 Elizabeth Street,False,False,0.0
+185,197 Elizabeth Street,False,False,29.2
+187,RMIT Building 22 - 330 Swanston Street,False,False,17.3
+188,RMIT Building 51 - 80-92 Victoria Street,False,False,15.6
+209,Flinders Underpass - Walkway,True,True,31.3

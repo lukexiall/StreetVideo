@@ -1,0 +1,38 @@
+R1 non-linearity (spline terms beyond linear), Wald chi2            18.99 (se 0.00) p=0.0001 df=2
+   canopy  0%: heat effect  -17.0% [ -20.4,  -13.4]
+   canopy  5%: heat effect  -14.4% [ -17.0,  -11.7]
+   canopy 10%: heat effect  -12.1% [ -15.4,   -8.7]
+   canopy 20%: heat effect  -10.1% [ -12.6,   -7.6]
+   canopy 30%: heat effect  -10.3% [ -12.7,   -7.8]
+   canopy 45%: heat effect  -12.0% [ -14.4,   -9.5]
+R1 below 5% vs rest (log-points)                                    -6.32 (se 2.10) p=0.0026 
+R1 below 10% vs rest (log-points)                                   -4.03 (se 1.47) p=0.0061 
+R1 below 15% vs rest (log-points)                                   -3.38 (se 1.41) p=0.0162 
+R1 below 20% vs rest (log-points)                                   -3.16 (se 1.35) p=0.0195 
+R2 bare penalty, all sensors (n = 100, bare 35)                     -4.03 (se 1.47) p=0.0061 
+R2 bare penalty, excl. E1 transport structures (n = 85, bare 27)    -4.97 (se 1.87) p=0.0079 
+R2 bare penalty, excl. E2 transport + awning/car park/mall/market/laneway (n = 71, bare 19)   -6.87 (se 2.64) p=0.0093 
+R2 bare penalty + heat x frontage share (verandah proxy)            -4.11 (se 1.51) p=0.0066 
+R2   heat x frontage share (per SD)                                  0.46 (se 0.85) p=0.5852 
+checklist: 26 low-canopy + 10 random sensors
+R4 heat effect: commuter minus mixed                                 9.54 (se 2.39) p=0.0001 
+R4 heat effect: leisure minus mixed                                  2.65 (se 2.04) p=0.1946 
+R4 bare penalty: commuter minus mixed                                2.13 (se 2.29) p=0.3518 
+R4 bare penalty: leisure minus mixed                                 1.93 (se 2.78) p=0.4865 
+R4 bare penalty differs across the three groups (Wald chi2, df 2)    0.87 (se 0.00) p=0.6466 
+R4 bare penalty: leisure minus commuter                             -0.20 (se 2.04) p=0.9215 
+R4 bare penalty within mixed (reference)                            -4.64 (se 2.13) p=0.0295 
+R5 footpath (counted side): lowest 35 vs rest (log-points)          -4.03 (se 1.47) p=0.0061 mean 19.9%
+R5 footpath (counted side): per SD (log-points)                      0.97 (se 0.65) p=0.1394 
+R5 all land within 50 m: lowest 35 vs rest (log-points)             -3.86 (se 1.47) p=0.0085 mean 9.6%
+R5 all land within 50 m: per SD (log-points)                         1.08 (se 0.79) p=0.1720 
+R5 all land within 100 m: lowest 35 vs rest (log-points)            -0.06 (se 1.47) p=0.9665 mean 8.7%
+R5 all land within 100 m: per SD (log-points)                        0.37 (se 0.91) p=0.6823 
+R5 all land within 250 m: lowest 35 vs rest (log-points)            -0.72 (se 1.31) p=0.5832 mean 8.9%
+R5 all land within 250 m: per SD (log-points)                        0.96 (se 0.81) p=0.2356 
+                         footpath (counted side)  all land within 50 m  all land within 100 m  all land within 250 m
+footpath (counted side)                     1.00                  0.65                   0.54                   0.33
+all land within 50 m                        0.65                  1.00                   0.76                   0.44
+all land within 100 m                       0.54                  0.76                   1.00                   0.73
+all land within 250 m                       0.33                  0.44                   0.73                   1.00
+saved
