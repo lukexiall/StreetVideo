@@ -1,6 +1,8 @@
 """Hourly shade on each sensor's counted footpath from buildings and trees (sun-position shadow casting).
 
-Usage: python3 analysis/shadow_model.py <melbourne_raw_dir> <inventory_csv> <out_csv>
+Usage: python3 analysis/shadow_model.py <melbourne_raw_dir> <inventory_csv> <out_csv> [crowns_gpkg]
+
+With crowns_gpkg (tree_height.py), each crown uses its measured top height and base height; otherwise 3 m / 9 m.
 
 Footpath: the counted-side footpath piece nearest the sensor, within 50 m of it (as in footpath_canopy.py).
 Sun: NOAA solar-position equations, 15th of Nov-Mar, mid-hour 08:30-18:30 local daylight time (UTC+11).
@@ -19,6 +21,7 @@ import pandas as pd
 import shapely
 
 RAW, INV, OUT = sys.argv[1:4]
+CROWNS = sys.argv[4] if len(sys.argv) > 4 else None
 CRS = 7855
 LAT, LON = -37.814, 144.963
 CROWN = (3.0, 9.0)
@@ -65,8 +68,12 @@ pieces = pieces[~pieces.is_empty].reset_index(drop=True)
 bld = gpd.read_file(f"{RAW}/building_footprints_2023_shp/2023-building-footprints.shp", columns=["footprint_e"], bbox=bbox).to_crs(CRS)
 bld["h"] = pd.to_numeric(bld.footprint_e, errors="coerce").fillna(0)
 bld = bld[bld.h > 1].explode(index_parts=False).reset_index(drop=True)
-can = gpd.read_file(f"{RAW}/canopy_full/canopy_2021.geojson", bbox=bbox, columns=[]).to_crs(CRS)
-can = can.explode(index_parts=False).reset_index(drop=True)
+if CROWNS:
+    can = gpd.read_file(CROWNS)[["top_h", "base_h", "geometry"]].to_crs(CRS)
+else:
+    can = gpd.read_file(f"{RAW}/canopy_full/canopy_2021.geojson", bbox=bbox, columns=[]).to_crs(CRS)
+    can = can.explode(index_parts=False).reset_index(drop=True)
+    can["base_h"], can["top_h"] = CROWN[0], CROWN[1]
 can["geometry"] = shapely.simplify(can.geometry.values, 0.3)
 print(f"sensors {len(s)}, footpath pieces {len(pieces)}, building parts {len(bld)}, crowns {len(can)}", flush=True)
 bsi, csi, psi = bld.sindex, can.sindex, pieces.sindex
@@ -83,6 +90,7 @@ for n, r in enumerate(s.itertuples(), 1):
     ci = csi.query(area.buffer(40), predicate="intersects")
     bg, bh = bld.geometry.values[bi], bld.h.values[bi]
     cg = can.geometry.values[ci]
+    cb_, ct_ = can.base_h.values[ci], can.top_h.values[ci]
     for (m, h), (el, az) in SUN.items():
         row = {"location_id": r.location_id, "month": m, "hour": h, "sun_elev": round(el, 1), "sun_az": round(az, 1),
                "footpath_m2": round(A, 0)}
@@ -91,7 +99,7 @@ for n, r in enumerate(s.itertuples(), 1):
         else:
             sb = shapely.union_all(shadows(bg, bh, el, az)) if len(bg) else shapely.Polygon()
             if len(cg):
-                lo, hi = shadows(cg, np.full(len(cg), CROWN[0]), el, az), shadows(cg, np.full(len(cg), CROWN[1]), el, az)
+                lo, hi = shadows(cg, cb_, el, az), shadows(cg, ct_, el, az)
                 st = shapely.union_all(np.r_[cg, lo, hi])
             else:
                 st = shapely.Polygon()
