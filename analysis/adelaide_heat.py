@@ -106,6 +106,18 @@ for per in ["morning", "noon", "late_afternoon"]:
     t = pf.feols(f"logdur ~ hot + hot:bare + {CTRL} | fe", data=p[p.period == per], vcov=VCL).tidy()
     add(f"L1 lingering, window {per}", "hot", t, "time ratio")
     add(f"L1 lingering, window {per}", "hot:bare", t, "time ratio")
+# ---- 5D controls as in Xia et al. (2026, Cities): FAR, functional mix, H/W, footpath width, seating, outdoor dining,
+# crossing, POI density, bus stop -- each interacted with hot (segment FE already absorb their main effects)
+FIVE_D = ["FAR", "functional_mix", "HW_ratio", "footpath_m", "seating", "outdoor_dining", "crossing", "POI_per100m", "bus_stop"]
+for v in FIVE_D:
+    s[f"z_{v}"] = (s[v] - s[v].mean()) / s[v].std()
+    p[f"z_{v}"] = (p[v] - p[v].mean()) / p[v].std()
+Z5 = " + ".join(f"hot:z_{v}" for v in FIVE_D)
+for lab, term in [("bare", "hot:bare"), ("canopy per 10 pts", "hot:can10")]:
+    t = pf.fepois(f"volume ~ hot + {term} + {Z5} + {CTRL} | fe", data=s, vcov=VC).tidy()
+    add(f"V2 + hot x 5D (Xia et al. 2026): x {lab}", term, t)
+    t = pf.fepois(f"volume ~ hot + {term} + {Z5} + {CTRL} | fe", data=s[s.season == "summer"], vcov=VC).tidy()
+    add(f"V2 summer + hot x 5D: x {lab}", term, t)
 pd.DataFrame(rows).to_csv(f"{OUT}/adelaide_heat_models.csv", index=False)
 
 # descriptive: mean volume and median duration, hot vs other days in summer, by bare
