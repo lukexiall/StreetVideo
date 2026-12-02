@@ -1,0 +1,49 @@
+id,desc,name_side,algorithm_side,match,opposite
+18,Collins Place (North),North,North,True,False
+19,Chinatown-Swanston St (North),North,West,False,False
+20,Chinatown-Lt Bourke St (South),South,East,False,False
+41,Flinders La-Swanston St (West),West,South,False,False
+43,Monash Rd-Swanston St (West),West,West,True,False
+44,Tin Alley-Swanston St (West),West,West,True,False
+46,Pelham St (South),South,South,True,False
+47,Melbourne Central-Elizabeth St (East),East,East,True,False
+48,QVM-Queen St (East),East,South,False,False
+50,Faraday St-Lygon St (West),West,West,True,False
+51,QVM-Franklin St (North),North,North,True,False
+52,Elizabeth St-Lonsdale St (South),South,South,True,False
+53,Collins Street (North),North,North,True,False
+54,Lincoln-Swanston (West),West,West,True,False
+56,Lonsdale St - Elizabeth St (North),North,North,True,False
+68,Flinders Ln -Degraves St (North),North,North,True,False
+85,Macaulay Rd (North),North,North,True,False
+86,Queensberry St - Errol St (South),South,South,True,False
+108,William St - Little Lonsdale St (West),West,South,False,False
+123,Birrarung Marr East - Batman Ave Bridge Entry,East,South,False,False
+133,I-Hub Southern Cross Station - Lonsdale Street Entrance - South,South,West,False,False
+1,Bourke Street Mall (North),North,West,False,False
+4,Town Hall (West),West,West,True,False
+17,Collins Place (South),South,South,True,False
+24,Spencer St-Collins St (North),North,North,True,False
+31,Lygon St (West),West,West,True,False
+36,Queen St (West),West,West,True,False
+45,Little Collins St-Swanston St (East),East,East,True,False
+58,Bourke St - Spencer St (North),North,North,True,False
+62,La Trobe St (North),North,North,True,False
+75,Spring St- Flinders st (West),West,West,True,False
+77,Harbour Esplanade (West) - Pedestrian path,West,South,False,False
+79,Flinders St (South),South,South,True,False
+84,Elizabeth St - Flinders St (East) - New footpath,East,North,False,False
+87,Errol St (West),West,North,False,False
+109,La Trobe St- William St (South),South,South,True,False
+124,Birrarung Marr East - Batman Ave Bridge Entry,East,South,False,False
+135,I-Hub Southern Cross Station - Bourke Street Entrance - South,South,West,False,False
+2,Bourke Street Mall (South),South,South,True,False
+23,Spencer St-Collins St (South),South,South,True,False
+30,Lonsdale St (South),South,East,False,False
+37,Lygon St (East),East,East,True,False
+40,Lonsdale St-Spring St (West),West,West,True,False
+42,Grattan St-Swanston St (West),West,West,True,False
+49,QVM-Therry St (South),South,South,True,False
+67,Flinders Ln -Degraves St (South),South,East,False,False
+70,Errol Street (East),East,East,True,False
+134,I-Hub Southern Cross Station - Bourke Street Entrance - North,North,South,False,True
