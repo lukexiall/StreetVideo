@@ -1,0 +1,15 @@
+placement,comparison,est_logpts,lo,hi,p
+free fit,segment: low vs rest,-20.0492,-41.5535,1.4551,0.0676
+free fit,b50: low vs rest,-16.9493,-40.5577,6.6592,0.1594
+free fit,b100: low vs rest,-21.8293,-61.0511,17.3925,0.2753
+free fit,b250: low vs rest,-21.8293,-61.0511,17.3925,0.2753
+free fit,segment minus b50,-3.0999,-9.9266,3.7268,0.3735
+free fit,segment minus b100,1.7801,-28.9169,32.4771,0.9095
+free fit,segment minus b250,1.7801,-28.9169,32.4771,0.9095
+Gouger anchored at published G1,segment: low vs rest,-20.0492,-41.5535,1.4551,0.0676
+Gouger anchored at published G1,b50: low vs rest,-16.151,-41.6806,9.3785,0.215
+Gouger anchored at published G1,b100: low vs rest,-21.8293,-61.0511,17.3925,0.2753
+Gouger anchored at published G1,b250: low vs rest,-23.5438,-66.4577,19.3702,0.2822
+Gouger anchored at published G1,segment minus b50,-3.8982,-15.5752,7.7789,0.5129
+Gouger anchored at published G1,segment minus b100,1.7801,-28.9169,32.4771,0.9095
+Gouger anchored at published G1,segment minus b250,3.4946,-30.0274,37.0165,0.8381

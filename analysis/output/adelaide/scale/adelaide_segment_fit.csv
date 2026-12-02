@@ -1,0 +1,5 @@
+street,segments,street_length_m,r,band_halfwidth_m,direction,start_m,mean_abs_diff_pts
+hindley,26,1120,0.81,14,west/south->east/north,596,0.9
+gouger,26,1122,0.611,20,west/south->east/north,227,7.8
+hutt,22,1099,0.576,20,reversed,359,14.4
+melbourne,26,1115,0.511,8,reversed,512,9.9
