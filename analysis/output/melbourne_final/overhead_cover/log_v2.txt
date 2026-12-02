@@ -1,0 +1,59 @@
+Tile_+009_+015 sensors 2
+Tile_+010_+015 sensors 1
+Tile_+011_+010 sensors 1
+Tile_+011_+011 sensors 2
+Tile_+012_+009 sensors 1
+Tile_+012_+010 sensors 2
+Tile_+012_+011 sensors 1
+Tile_+012_+012 sensors 2
+Tile_+012_+013 sensors 2
+Tile_+012_+014 sensors 1
+Tile_+013_+010 sensors 5
+Tile_+013_+011 sensors 7
+Tile_+013_+012 sensors 3
+Tile_+014_+009 sensors 1
+Tile_+014_+010 sensors 4
+Tile_+014_+011 sensors 2
+Tile_+014_+012 sensors 3
+Tile_+014_+013 sensors 4
+Tile_+015_+009 sensors 2
+Tile_+015_+010 sensors 7
+Tile_+015_+011 sensors 12
+Tile_+015_+012 sensors 11
+Tile_+015_+013 sensors 4
+Tile_+015_+014 sensors 3
+Tile_+015_+015 sensors 2
+Tile_+016_+010 sensors 5
+Tile_+016_+011 sensors 6
+Tile_+016_+012 sensors 5
+Tile_+016_+014 sensors 1
+Tile_+016_+015 sensors 1
+Tile_+017_+010 sensors 3
+Tile_+017_+011 sensors 5
+Tile_+017_+012 sensors 1
+{'count': 99.0, 'mean': 0.185, 'std': 0.197, 'min': 0.0, '25%': 0.026, '50%': 0.13, '75%': 0.28, 'max': 0.822}
+sensors with cover >= 25%: 28 ; among canopy < 10%: 15
+corr point-cloud tree share vs 2021 footpath canopy: 0.78
+                                                  sensor_desc  canopy_2021  cover_share  pc_tree_share
+location_id                                                                                           
+12                                                   New Quay          3.6         0.82           0.12
+27                                          QV Market-Peel St          0.0         0.71           0.02
+87                                            Errol St (West)          0.0         0.70           0.01
+184                                      124 Elizabeth Street          0.0         0.67           0.11
+86                          Queensberry St - Errol St (South)          0.0         0.63           0.03
+181                                      368 Elizabeth Street         18.9         0.61           0.05
+70                                        Errol Street (East)          0.0         0.60           0.00
+21                                     155-161 Russell Street          0.0         0.58           0.08
+84           Elizabeth St - Flinders St (East) - New footpath          0.0         0.58           0.06
+48                                        QVM-Queen St (East)          0.8         0.51           0.03
+85                                        Macaulay Rd (North)         12.1         0.50           0.18
+47                      Melbourne Central-Elizabeth St (East)         24.1         0.45           0.25
+1                                  Bourke Street Mall (North)          5.1         0.40           0.12
+62                                        La Trobe St (North)          6.6         0.38           0.05
+117                     114 Flinders Street Car Park Footpath         16.7         0.37           0.06
+main (same sensors)                               -3.74 (se 1.51) p=0.0132 n=99
++ heat x overhead cover (per 10 pts)              -3.02 (se 1.47) p=0.0399 n=99
+  heat x overhead cover (per 10 pts)              -0.61 (se 0.43) p=0.1600 n=99
+excluding sensors with overhead cover >= 25%      -3.37 (se 2.38) p=0.1568 n=71
+bare AND uncovered vs rest                        -2.18 (se 2.40) p=0.3640 n=99
+saved

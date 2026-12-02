@@ -1,0 +1,5 @@
+group,n,heat_effect_pct,diff_logpts,p
+shaded_uncovered (ref),52,-11.273,0.0,
+bare_covered,15,-14.728,-3.972,0.043
+bare_uncovered,19,-13.849,-2.946,0.209
+shaded_covered,13,-10.355,1.029,0.545

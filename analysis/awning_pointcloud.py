@@ -5,7 +5,8 @@ Usage: python3 analysis/awning_pointcloud.py <melbourne_raw_dir> <inventory_csv>
 
 Footpath: counted-side piece within 25 m of the sensor (the area people walk past the counter).
 Per 0.5 m cell: highest point (height above a 25 m-window ground estimate) and its colour.
-Overhead cover cell = height 2.4-12 m, not vegetation (excess green 2G-R-B <= 20 on 0-255 scale), outside
+Overhead cover cell (v2) = height 2.4-7 m above the footpath ground (10th percentile on the path and road corridor within 15 m), more than 1 m from a
+building footprint,, not vegetation (excess green 2G-R-B <= 20 on 0-255 scale), outside
 2018 and 2021 canopy polygons and outside building footprints (the building itself is not cover over the path).
 cover_share = covered cells / footpath cells. Also tree share from the same data (vegetation cells 2.4-40 m).
 Models (matched, as main): bare penalty + heat x cover_share; excluding sensors with cover_share >= 0.25.
@@ -41,6 +42,8 @@ pieces = gpd.GeoDataFrame(geometry=list(fp.geometry.buffer(0.3).union_all().geom
 pieces["geometry"] = pieces.buffer(-0.3)
 pieces = pieces[~pieces.is_empty].reset_index(drop=True)
 psi = pieces.sindex
+corr = gpd.read_file(f"{RAW}/road-corridors/road-corridors.geojson", bbox=bbox, columns=[]).to_crs(CRS)
+corr = corr[corr.geom_type.isin(["Polygon", "MultiPolygon"])]
 bld = gpd.read_file(f"{RAW}/building_footprints_2023_shp/2023-building-footprints.shp", columns=[], bbox=bbox).to_crs(CRS)
 can = pd.concat([gpd.read_file(f"{RAW}/canopy_full/canopy_{y}.geojson", bbox=bbox, columns=[]).to_crs(CRS) for y in (2018, 2021)])
 tiles = gpd.read_file(f"{RAW}/pointcloud/tiles.gpkg").to_crs(CRS)
@@ -81,15 +84,23 @@ for name in sorted(set(tiles.name)):
     def mask(gs):
         gs = [gg_ for gg_ in gs if gg_ is not None and not gg_.is_empty and gg_.intersects(tbox)]
         return features.rasterize(((gg_, 1) for gg_ in gs), out_shape=(ny, nx), transform=tr, fill=0, dtype="uint8").astype(bool) if gs else np.zeros((ny, nx), bool)
-    bmask = mask(list(bld.geometry.values[bld.sindex.query(tbox, predicate="intersects")]))
+    bq = bld.geometry.values[bld.sindex.query(tbox, predicate="intersects")]
+    bmask = mask(list(bq))
+    bmask1 = mask([g_.buffer(1.0) for g_ in bq])
     cmask = mask(list(can.geometry.values[can.sindex.query(tbox, predicate="intersects")]))
     for sid in sids:
         fm = mask([area[sid].intersection(tbox)]) & np.isfinite(h)
         if fm.sum() < 4:
             continue
-        hv, ev = h[fm], exg[fm]
+        # v2: ground = 10th percentile of surface heights on the footpath itself (fixes bridges and slopes);
+        # exclude cells within 1 m of a building footprint (facade smear in photogrammetric clouds); cover 2.4-7 m
+        zf = surf[fm]
+        rz = mask([area[sid].buffer(15).intersection(corr.geometry.union_all()).intersection(tbox)]) & np.isfinite(surf) & ~bmask
+        g0 = np.nanpercentile(np.r_[zf, surf[rz]], 10)
+        hv, ev = zf - g0, exg[fm]
         veg = ev > 20
-        cover = (hv >= 2.4) & (hv <= 12) & ~veg & ~cmask[fm] & ~bmask[fm]
+        near_b = bmask1[fm]
+        cover = (hv >= 2.4) & (hv <= 7) & ~veg & ~cmask[fm] & ~near_b
         tree = (hv >= 2.4) & (hv <= 40) & (veg | cmask[fm])
         rows.append({"location_id": sid, "tile": name, "cells": int(fm.sum()), "cover_cells": int(cover.sum()),
                      "tree_cells": int(tree.sum())})
