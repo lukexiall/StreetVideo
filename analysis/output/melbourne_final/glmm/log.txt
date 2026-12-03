@@ -1,3 +1,31 @@
 301467 rows
 M0 (no canopy) done 8.846781 mins 
 M1 (spline) done 20.62899 mins 
+M2 (binary) done 30.45278 mins 
+  canopy  pct    lo   hi
+1      0 -8.3 -11.1 -5.3
+2      5 -5.0  -7.2 -2.7
+3     10 -2.1  -5.1  0.9
+4     15 -0.7  -3.3  2.0
+5     20 -0.4  -2.7  2.0
+6     30 -1.0  -3.6  1.6
+7     45 -3.1  -5.7 -0.5
+                                       quantity      value
+1                 nonlinearity Wald chi2 (df 2)  1.517e+01
+2                                nonlinearity p  5.091e-04
+3             gain 0 to 20% canopy (log-points)  8.260e+00
+4                                        gain p  2.516e-05
+5                      heat x bare (log-points) -5.907e+00
+6                                 heat x bare p  5.647e-05
+7  SD random heat slope, no canopy (log-points)  6.747e+00
+8      SD random heat slope, with canopy spline  6.079e+00
+9   share of slope variance explained by canopy  1.880e-01
+10        mean heat effect, no canopy terms (%) -3.418e+00
+11                                       AIC M0  4.135e+06
+12                                       AIC M1  4.135e+06
+13                                       AIC M2  4.135e+06
+  model optimizer_code pdHess
+1    M0              0   TRUE
+2    M1              0   TRUE
+3    M2              0   TRUE
+saved
