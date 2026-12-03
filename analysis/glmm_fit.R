@@ -4,9 +4,9 @@
 # Usage: Rscript analysis/glmm_fit.R <glmm_data.csv.gz> <out_dir>
 #
 # M1 (spline):  count ~ heat x canopy spline (four-knot RCS, knots 2.5/10/20/40%) + heat x cafe seats + heat x building
-#               cover + weather + year-month + weekday + hour
+#               cover + weather + weekday + hour
 #               + (1 + heat | sensor)   random intercept and random heat slope per sensor
-#               + (1 | date_id)          crossed random intercept per day
+#               + (1 | ym) + (1 | date_id)  crossed random intercepts for year-month and day
 # M2 (binary):  same with heat x bare (< 10% canopy) instead of the spline.
 # Family: negative binomial (nbinom2). Reported: fixed-effect heat effect by canopy (grid), Wald test for
 # nonlinearity, SD of the random heat slope (between-sensor heterogeneity), and the share of that variance
@@ -19,8 +19,8 @@ dir.create(out, showWarnings = FALSE, recursive = TRUE)
 d$sensor <- factor(d$sensor); d$date_id <- factor(d$date_id)
 d$ym <- factor(d$ym); d$wd <- factor(d$wd); d$hour <- factor(d$hour)
 cat(nrow(d), "rows\n")
-ctl <- glmmTMBControl(parallel = 4)
-base <- "count ~ heat + heat:log_seats + heat:bld_10 + log_seats + bld_10 + prec + wind + rela + ym + wd + hour + (1 + heat | sensor) + (1 | date_id)"
+ctl <- glmmTMBControl(parallel = 4, optCtrl = list(iter.max = 5000, eval.max = 10000))
+base <- "count ~ heat + heat:log_seats + heat:bld_10 + log_seats + bld_10 + prec + wind + rela + wd + hour + (1 + heat | sensor) + (1 | ym) + (1 | date_id)"
 
 t0 <- Sys.time()
 m0 <- glmmTMB(as.formula(base), data = d, family = nbinom2, control = ctl)
@@ -62,5 +62,10 @@ res <- data.frame(
             100 * (exp(fixef(m0)$cond[["heat"]]) - 1), AIC(m0), AIC(m1), AIC(m2)))
 write.csv(res, file.path(out, "glmm_summary.csv"), row.names = FALSE)
 print(res, digits = 4)
+conv <- data.frame(model = c("M0", "M1", "M2"),
+                   optimizer_code = sapply(list(m0, m1, m2), function(m) m$fit$convergence),
+                   pdHess = sapply(list(m0, m1, m2), function(m) m$sdr$pdHess))
+write.csv(conv, file.path(out, "glmm_convergence.csv"), row.names = FALSE)
+print(conv)
 saveRDS(list(m0 = summary(m0), m1 = summary(m1), m2 = summary(m2)), file.path(out, "glmm_summaries.rds"))
 cat("saved\n")
