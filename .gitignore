@@ -4,3 +4,4 @@ analysis/output/**/*.parquet
 city_data/
 __pycache__/
 adelaide_data/
+deliver/
