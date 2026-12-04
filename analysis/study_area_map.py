@@ -5,6 +5,7 @@ Usage: python3 analysis/study_area_map.py <melbourne_raw_dir> <inventory_csv> <f
 Panel a: whole municipality (street corridors, canopy, sensors coloured by counted-side footpath canopy).
 Panel b: central city (Hoddle Grid) zoom with footpaths.
 """
+import os
 import sys
 
 import geopandas as gpd
@@ -93,5 +94,5 @@ handles = [Line2D([], [], marker="o", ls="", ms=10, mfc=BARE, mec="white", label
            Patch(fc=TREE, label="Tree canopy 2021"), Patch(fc=FOOT, label="Footpath"), Patch(fc=ROAD, label="Street corridor")]
 fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=11.5, bbox_to_anchor=(0.5, 0.0))
 fig.tight_layout(rect=(0, 0.05, 1, 0.97))
-fig.savefig(OUT, dpi=250, facecolor="white")
+fig.savefig(OUT, dpi=600, facecolor="white"); fig.savefig(os.path.splitext(OUT)[0] + ".pdf", facecolor="white")
 print("saved", OUT)

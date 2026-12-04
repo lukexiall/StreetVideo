@@ -36,7 +36,7 @@ for xi, v in zip(x, r2.pct):
 ax.set_xticks(x, [LAB[b] for b in r2.band]); ax.set_xlim(-0.5, 2.7); ax.set_ylim(-36, 2)
 ax.set_ylabel("Change in hourly pedestrian count (%)\nvs hours below 25 °C", color=MUTED)
 style(ax)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig2_counts_by_temperature.png", dpi=300, facecolor="white")
+fig.tight_layout(); fig.savefig(f"{OUT}/fig2_counts_by_temperature.png", dpi=600, facecolor="white"); fig.savefig(f"{OUT}/fig2_counts_by_temperature.pdf", facecolor="white")
 
 r3 = pd.read_csv(f"{RES}/R3_trend_bands.csv")
 fig, ax = plt.subplots(figsize=(6.8, 3.8))
@@ -51,5 +51,5 @@ ax.set_xticks(range(3), [LAB[b] for b in ["25_30", "30_35", "ge35"]]); ax.set_yl
 ax.set_ylabel("Change in hourly pedestrian count (%)\nvs hours below 25 °C", color=MUTED)
 ax.legend(frameon=False, loc="lower left", title="Same 25 sensors", title_fontsize=8, fontsize=8)
 style(ax)
-fig.tight_layout(); fig.savefig(f"{OUT}/fig3_counts_trend.png", dpi=300, facecolor="white")
+fig.tight_layout(); fig.savefig(f"{OUT}/fig3_counts_trend.png", dpi=600, facecolor="white"); fig.savefig(f"{OUT}/fig3_counts_trend.pdf", facecolor="white")
 print("saved")
