@@ -62,9 +62,9 @@ with pd.ExcelWriter(OUT) as w:
         "Requested for each summer: number of hot days with valid data; average daily footfall on hot days; "
         "average daily footfall on comparison days; number of comparison days.",
         "Optional: share of daily footfall between 11 am and 4 pm, for hot days and for comparison days.",
-        "Please leave out any dates affected by sensor outages and let us know which ones."]}).to_excel(w, "Notes", index=False)
-    summ.to_excel(w, "Summary")
+        "Please leave out any dates affected by sensor outages and let us know which ones."]}).to_excel(w, sheet_name="Notes", index=False)
+    summ.to_excel(w, sheet_name="Summary")
     for k, g in r.groupby("summer"):
         g.assign(date=g.date.dt.strftime("%Y-%m-%d"), matched_hot_day=g.matched_hot_day.dt.strftime("%Y-%m-%d"))[
-            ["date", "weekday", "max_temp_c", "type", "matched_hot_day"]].to_excel(w, k, index=False)
+            ["date", "weekday", "max_temp_c", "type", "matched_hot_day"]].to_excel(w, sheet_name=k, index=False)
 print(summ)
