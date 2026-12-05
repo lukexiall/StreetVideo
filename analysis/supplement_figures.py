@@ -3,7 +3,7 @@
 Usage: python3 analysis/supplement_figures.py <spec_curve_csv> <out_dir>
 
 Figures S1, S2 and S4 plot the estimates reported in the supplementary tables (values copied below from the model
-outputs behind Tables S9, S16 and S23); Figure S3 is drawn from spec_curve.csv written by analysis/spec_curve.py.
+outputs behind Tables S8, S11 and S15); Figure S3 is drawn from spec_curve.csv written by analysis/spec_curve.py.
 Font: Liberation Sans (metric-compatible with Arial). No titles inside the figures; captions carry the titles.
 """
 import os
@@ -43,7 +43,7 @@ def paired(ax, labels, bare, shaded, notes, ymax):
     clean(ax)
 
 
-# Figure S1: gap by temperature band and by time in extreme-heat hours (Table S9)
+# Figure S1: gap by temperature band and by time in extreme-heat hours (Table S8)
 fig, (a, b) = plt.subplots(1, 2, figsize=(180 / 25.4, 90 / 25.4), gridspec_kw={"width_ratios": [3, 5]})
 paired(a, ["25–30 °C", "30–35 °C", "≥ 35 °C"], [5.9, 16.6, 32.5], [5.0, 13.2, 29.0],
        ["gap 0.9\np = 0.21", "gap 3.4\np = 0.031", "gap 3.5\np = 0.16"], 42)
@@ -60,7 +60,7 @@ fig.savefig(f"{OUT}/FigS1_gap_by_temperature_and_time.png", dpi=600, facecolor="
 fig.savefig(f"{OUT}/FigS1_gap_by_temperature_and_time.pdf", facecolor="white")
 plt.close(fig)
 
-# Figure S2: sun test (Table S16)
+# Figure S2: sun test (Table S11)
 fig, a = plt.subplots(figsize=(150 / 25.4, 80 / 25.4))
 paired(a, ["Cloudy", "Partly sunny", "Sunny"], [7.3, 14.2, 20.4], [5.3, 10.5, 16.3],
        ["gap 2.0, p = 0.015", "gap 3.7, p = 0.001", "gap 4.1, p = 0.087"], 26)
@@ -105,7 +105,7 @@ fig.savefig(f"{OUT}/FigS3_specification_curve.png", dpi=600, facecolor="white")
 fig.savefig(f"{OUT}/FigS3_specification_curve.pdf", facecolor="white")
 plt.close(fig)
 
-# Figure S4: uniform-warming scenarios (Table S23)
+# Figure S4: uniform-warming scenarios (Table S15)
 sc = ["Today", "+1 °C", "+1.5 °C", "+2 °C", "+3 °C"]
 fewer = [2.55, 3.15, 3.50, 3.87, 4.74]
 extra = [164, 200, 220, 242, 291]
