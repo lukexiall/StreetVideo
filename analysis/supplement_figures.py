@@ -57,6 +57,7 @@ h, l = b.get_legend_handles_labels()
 fig.legend(h, l, frameon=False, fontsize=8.5, loc="lower center", ncol=2)
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 fig.savefig(f"{OUT}/FigS1_gap_by_temperature_and_time.png", dpi=600, facecolor="white")
+fig.savefig(f"{OUT}/FigS1_gap_by_temperature_and_time.pdf", facecolor="white")
 plt.close(fig)
 
 # Figure S2: sun test (Table S16)
@@ -68,6 +69,7 @@ a.set_xlabel("Extreme-heat hours, thirds of direct solar radiation", color=MUTED
 a.legend(frameon=False, fontsize=8.5, loc="upper left")
 fig.tight_layout()
 fig.savefig(f"{OUT}/FigS2_sun_test.png", dpi=600, facecolor="white")
+fig.savefig(f"{OUT}/FigS2_sun_test.pdf", facecolor="white")
 plt.close(fig)
 
 # Figure S3: specification curve
@@ -100,6 +102,7 @@ for sp in ("top", "right", "bottom"):
 b.tick_params(length=0, colors=MUTED)
 fig.tight_layout(h_pad=0.4)
 fig.savefig(f"{OUT}/FigS3_specification_curve.png", dpi=600, facecolor="white")
+fig.savefig(f"{OUT}/FigS3_specification_curve.pdf", facecolor="white")
 plt.close(fig)
 
 # Figure S4: uniform-warming scenarios (Table S23)
@@ -123,5 +126,6 @@ b.set_ylim(0, 340)
 clean(b)
 fig.tight_layout()
 fig.savefig(f"{OUT}/FigS4_warming_scenarios.png", dpi=600, facecolor="white")
+fig.savefig(f"{OUT}/FigS4_warming_scenarios.pdf", facecolor="white")
 plt.close(fig)
 print("saved", flush=True)
