@@ -1,6 +1,6 @@
 """Pre-submission responses to anticipated reviewer comments (Melbourne).
 
-Usage: python3 analysis/reviewer_round.py <melbourne_raw_dir> <inventory_csv> <footpath_canopy_csv> <melbourne_final_dir> <out_dir>
+Usage: python3 analysis/covered_sites_checks.py <melbourne_raw_dir> <inventory_csv> <footpath_canopy_csv> <melbourne_final_dir> <out_dir>
 
 R1 Cut-points: heat effect as a smooth function of footpath canopy (restricted cubic spline, knots 2.5/10/20/40%),
    with 95% CI, sensor counts per 5% bin, and bare-vs-rest contrasts at 5/10/15/20% (matched model).
