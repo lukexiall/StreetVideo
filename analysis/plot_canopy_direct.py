@@ -59,10 +59,10 @@ lo, hi = 100 * (np.exp(cuts.lo / 100) - 1), 100 * (np.exp(cuts.hi / 100) - 1)
 yy = np.arange(len(cuts))[::-1]
 cp.errorbar(pct, yy, xerr=[pct - lo, hi - pct], fmt="o", color=BARE, ms=5, elinewidth=1.3, capsize=0)
 for i, r in enumerate(cuts.itertuples()):
-    cp.text(hi.iloc[i] + 0.4, yy[i], f"{abs(pct.iloc[i]):.0f}% fewer\n(p = {r.p:.3f}, n = {r.n_below})",
+    cp.text(0.9, yy[i], f"{abs(pct.iloc[i]):.0f}% fewer\n(p = {r.p:.3f}, n = {r.n_below})",
             va="center", fontsize=6.6, color=INK)
 cp.set_yticks(yy, [f"Below {k}%" for k in cuts.cut])
-cp.axvline(0, color="#9a9a9a", lw=0.6); cp.set_xlim(-11, 7)
+cp.axvline(0, color="#e6e6e6", lw=0.5, zorder=0); cp.set_xlim(-11, 9.5)
 cp.set_xlabel("Pedestrians in extreme heat, compared with\nfootpaths with more canopy (%)", color=MUTED)
 cp.set_title("b  Low-canopy footpaths, by cut-off", loc="left", fontweight="bold",
              color=INK, fontsize=8.5)
