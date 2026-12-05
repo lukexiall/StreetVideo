@@ -27,6 +27,8 @@ import numpy as np
 import pandas as pd
 import pyfixest as pf
 
+from adelaide_sessions import add_zero_sessions
+
 OBS, S4, SEGJS, OUT = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True)
 
@@ -36,7 +38,7 @@ b["date"] = pd.to_datetime(b.date, errors="coerce")
 b = b.dropna(subset=["date"])
 seg = pd.DataFrame(json.loads(re.search(r"SEGMENT_DATA = (\[.*?\]);", open(SEGJS).read(), re.S).group(1)))
 seg = seg.set_index("seg")
-p = pd.read_excel(OBS, "Pedestrians")
+p = add_zero_sessions(pd.read_excel(OBS, "Pedestrians"), OBS)
 p["date"] = pd.to_datetime(p.date)
 p = p.merge(b, on="date", how="left")
 p["canopy"] = p.segment.map(seg.canopy)
@@ -94,6 +96,7 @@ for per in ["morning", "noon", "late_afternoon"]:
     add(f"V3 window {per}", "hot:bare", t)
 
 # ---- lingering ---------------------------------------------------------------------------------
+p = p[p.zero_session == 0].copy()  # lingering uses recorded pedestrians only
 p["logdur"] = np.log(p.duration_s)
 VCL = {"CRV1": "date"}
 for lab, term in [("bare", "hot:bare"), ("canopy per 10 pts", "hot:can10"), ("GVI per 10 pts", "hot:gvi10")]:

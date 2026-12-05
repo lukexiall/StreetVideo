@@ -13,12 +13,14 @@ import numpy as np
 import pandas as pd
 import pyfixest as pf
 
+from adelaide_sessions import add_zero_sessions
+
 OBS, S4, SEGJS, OUT = sys.argv[1:5]
 b = pd.read_excel(S4, "BoM daily", header=2)
 b.columns = ["date", "tmin", "tmax", "rain", "t09", "t15", "t0915"]
 b["date"] = pd.to_datetime(b.date, errors="coerce")
 seg = pd.DataFrame(json.loads(re.search(r"SEGMENT_DATA = (\[.*?\]);", open(SEGJS).read(), re.S).group(1))).set_index("seg")
-s = pd.read_excel(OBS, "Pedestrians").drop_duplicates("session")
+s = add_zero_sessions(pd.read_excel(OBS, "Pedestrians"), OBS).drop_duplicates("session")
 s["date"] = pd.to_datetime(s.date)
 s = s.merge(b, on="date", how="left")
 s["volume"] = s.pedestrian_volume_session

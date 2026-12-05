@@ -17,6 +17,8 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 import pyfixest as pf
+
+from adelaide_sessions import add_zero_sessions
 import rasterio
 from rasterio.windows import from_bounds
 from scipy.stats import norm
@@ -54,7 +56,7 @@ for k, sid in enumerate(sorted(gg.index, key=lambda s: int(re.sub(r"\D", "", s))
     bb = buffers(*c)
     alt.loc[sid, ["x", "y", "all_land_50m", "all_land_100m", "all_land_250m"]] = [c[0], c[1], bb[50], bb[100], bb[250]]
 
-s = pd.read_excel(OBS, "Pedestrians").drop_duplicates("session")
+s = add_zero_sessions(pd.read_excel(OBS, "Pedestrians"), OBS).drop_duplicates("session")
 s["date"] = pd.to_datetime(s.date)
 s = s.merge(b, on="date", how="left")
 s["volume"] = s.pedestrian_volume_session
