@@ -406,9 +406,9 @@ figure('Figure S4', 'Uniform-warming scenarios: (a) fewer counted passes in hour
 # ------------------------------------------------------------------ S7 code
 H('S7 Code and reproducibility', 1)
 para('All Melbourne analyses run from open data with Python (pandas, geopandas, pyfixest, shapely, laspy and rasterio); the '
-     'multilevel model uses R (glmmTMB). Exclusion flags per sensor are provided as a CSV file with the code. Adelaide observation data are '
-     'available from the corresponding author on reasonable request. Code is available at https://github.com/lukexiall/StreetVideo/tree/claude/zealous-pasteur-m2c4g6 (folder analysis/).')
-para('All scripts are in the folder analysis/. The main pipeline (download, data checks, canopy, footpath canopy, main '
+     'multilevel model uses R (glmmTMB). Exclusion flags per sensor are provided as a CSV file with the code. Adelaide observation data and the analysis '
+     'code are available from the corresponding author on reasonable request.')
+para('The main pipeline (download, data checks, canopy, footpath canopy, main '
      'results and canopy change within sensors) is run_melbourne.py. Supplementary results come from the following scripts: '
      'thresholds, displacement and placebo (Table S4), melbourne_checks.py; change over time and equipment checks '
      '(Tables S5 and S6), trend_checks.py, trend_device_check.py, device_jump_check.py and common_sensor_hours.py; canopy curve (Table S7), '
