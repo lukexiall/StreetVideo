@@ -87,8 +87,8 @@ for ax in axes:
         sp.set_color("#d0d0d0")
 
 n_b, n_s = int(s.bare.sum()), int((~s.bare).sum())
-handles = [Line2D([], [], marker="o", ls="", ms=10, mfc=BARE, mec="white", label=f"Sensor, bare footpath (< 10% canopy), n = {n_b}"),
-           Line2D([], [], marker="o", ls="", ms=10, mfc=SHADE, mec="white", label=f"Sensor, shaded footpath (10%+), n = {n_s}"),
+handles = [Line2D([], [], marker="o", ls="", ms=10, mfc=BARE, mec="white", label=f"Sensor, low-canopy footpath (< 10%), n = {n_b}"),
+           Line2D([], [], marker="o", ls="", ms=10, mfc=SHADE, mec="white", label=f"Sensor, higher-canopy footpath (10%+), n = {n_s}"),
            Patch(fc=TREE, label="Tree canopy 2021"), Patch(fc=FOOT, label="Footpath"), Patch(fc=ROAD, label="Street corridor")]
 fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=12.2, bbox_to_anchor=(0.5, 0.01))
 # layout as revised by the authors: equal-height panels, titles on one line, larger legend

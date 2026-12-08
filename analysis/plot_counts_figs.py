@@ -38,7 +38,8 @@ ax.set_ylabel("Change in hourly pedestrian count (%)\nvs hours below 25 °C", co
 style(ax)
 fig.tight_layout(); fig.savefig(f"{OUT}/fig2_counts_by_temperature.png", dpi=600, facecolor="white"); fig.savefig(f"{OUT}/fig2_counts_by_temperature.pdf", facecolor="white")
 
-r3 = pd.read_csv(f"{RES}/R3_trend_bands.csv")
+# pooled model (same as Table 2): band x period estimates from analysis/trend_pooled_bands.py
+r3 = pd.read_csv(f"{RES}/trend_pooled/pooled_band_period.csv")
 fig, ax = plt.subplots(figsize=(6.8, 3.8))
 cols = {"2009-2014": "#b9b9b9", "2015-2019": "#7d7d7d", "2022-2026": "#262626"}
 for k, (per, col) in enumerate(cols.items()):

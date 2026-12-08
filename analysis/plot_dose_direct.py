@@ -2,8 +2,8 @@
 
 Usage: python3 analysis/plot_dose_direct.py <dose_response_dir> <out_dir>
 
-Reads dose_response.csv (written by dose_response.py; no refitting) and plots 100 + % change for bare (< 10% canopy)
-and shaded (10%+) footpaths, 2 degC bins, with 95% CIs.
+Reads dose_response.csv (written by dose_response.py; no refitting) and plots 100 + % change for low-canopy (< 10% canopy)
+and higher-canopy (10%+) footpaths, 2 degC bins, with 95% CIs.
 """
 import os
 import sys
@@ -23,7 +23,7 @@ fig, ax = plt.subplots(figsize=(140 / 25.4, 85 / 25.4))
 x = np.r_[21, res.mid.values]
 ax.axhline(100, color="#9a9a9a", lw=0.8, ls="--")
 ax.text(x[-1] + 1.8, 101.2, "Below 22 °C = 100", ha="right", va="bottom", fontsize=7, color=MUTED)
-for col, key, lab in [(SHADE, "shaded", "Shaded footpath (10%+ canopy)"), (BARE, "bare", "Bare footpath (< 10% canopy)")]:
+for col, key, lab in [(SHADE, "shaded", "Higher-canopy footpath (10%+ canopy)"), (BARE, "bare", "Low-canopy footpath (< 10% canopy)")]:
     y = 100 + np.r_[0, res[key].values]
     lo, hi = 100 + np.r_[0, res[f"{key}_lo"].values], 100 + np.r_[0, res[f"{key}_hi"].values]
     ax.fill_between(x, lo, hi, color=col, alpha=0.18, lw=0)

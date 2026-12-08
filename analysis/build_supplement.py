@@ -260,17 +260,15 @@ H('S2.6 Multilevel model', 2)
 para('The multilevel negative binomial model was fitted with glmmTMB 1.1.8 to the 301,467 sensor-hours in matched strata '
      '(100 sensors, 1,124 days). The model includes heat × canopy spline (same four knots), heat × café seats, heat × building '
      'cover, weather, weekday and hour, with a random intercept and random heat slope for each sensor and random intercepts '
-     'for year-month and day. All models converged with a positive-definite Hessian. Day intercepts absorb differences '
-     'between hot and ordinary days, so the heat effect compares hours within the same day and is smaller than in the '
-     'fixed-effects model. The canopy association is the comparison of interest (Table S9).')
+     'for year-month and day. All models converged with a positive-definite Hessian. The day intercepts are random effects, '
+     'so the overall heat effect is smaller than in the fixed-effects model and is not comparable in level. Sensor '
+     'characteristics that change how counts respond to heat could affect the canopy terms in either model. The comparison '
+     'of interest is whether the two models give a similar canopy curve (Table S9).')
 H('S2.7 Warming scenarios', 2)
 para('The number of fewer counted passes per summer sums, over the temperature bands, the hours in each band times the band '
-     'estimate times the summed usual hourly count of all sensors (65,504 passes). The number of extra passes if bare '
-     'footpaths had 10% canopy sums the hours times the bare–shaded gap times the usual hourly count at the 35 bare sensors '
-     '(22,532 passes). Warming adds 1, 1.5, 2 or 3 °C to every hour of the 17 complete summers from 2009/10 to 2025/26 and '
-     'assumes that pedestrians respond to each band as they do now. Values multiply passes by an assumed 0.25, 0.5 or 1.0 '
-     'km per pass and the ATAP walking health benefit of AUD 1.018, 1.349 or 1.680 per km. Passes are not unique people, and '
-     'the values are illustrative (Table S15).')
+     'estimate times the summed usual hourly count of all sensors (65,504 passes). Warming adds 1, 1.5, 2 or 3 °C to every hour of the 17 complete summers from 2009/10 to 2025/26 and '
+     'assumes that pedestrians respond to each band as they do now. Passes are not unique people, and the scenarios are '
+     'illustrative (Table S15).')
 H('S2.8 Adelaide models', 2)
 para('The Adelaide models use segment × season × window fixed effects, controls for weekend, rain (> 0.2 mm), school '
      'holidays (27 September to 12 October 2025 and from 13 December 2025) and public holidays, and date-clustered errors. '
@@ -391,9 +389,9 @@ panels('Table S14', 'Adelaide models and leave-one-out checks.', [
 
 # ------------------------------------------------------------------ S5 warming
 H('S5 Warming scenarios', 1)
-s23 = [r[:] for r in T['S10']]
-s23[0] = ['Scenario', 'Hours 25–30 / 30–35 / ≥ 35 °C', 'Fewer counted passes', 'Extra passes with 10% canopy on bare footpaths', 'Value of extra passes (AUD)']
-table('Table S15', 'Uniform-warming scenarios.', s23, [2.4, 3.6, 2.8, 3.8, 3.4],
+s23 = [r[:3] for r in T['S10']]
+s23[0] = ['Scenario', 'Hours 25–30 / 30–35 / ≥ 35 °C', 'Fewer counted passes']
+table('Table S15', 'Uniform-warming scenarios.', s23, [3.4, 5.0, 4.2],
       'Per summer, 100 sensors, 08:00–18:59, November–March. Methods and assumptions are in Section S2.7. See also Figure S4.')
 
 # ------------------------------------------------------------------ S6 figures
@@ -401,7 +399,7 @@ H('S6 Supplementary figures', 1)
 figure('Figure S1', 'Fewer pedestrians per 100 in a usual hour on bare (< 10% canopy) and shaded footpaths, (a) by temperature band and (b) by time in extreme-heat hours. Values are in Table S8.', f'{FIGDIR}/FigS1_gap_by_temperature_and_time.png')
 figure('Figure S2', 'Sun test: fewer pedestrians per 100 in a usual hour on bare and shaded footpaths, by thirds of direct solar radiation in extreme-heat hours. The difference between the sunny and cloudy gaps was not significant (p = 0.39; Table S11).', f'{FIGDIR}/FigS2_sun_test.png', 14)
 figure('Figure S3', 'Specification curve: difference between bare and shaded footpaths in extreme heat in 96 models (log-points, 95% CI). Gold = p < 0.05; circle = main model. The lower panel shows the choices in each model.', f'{FIGDIR}/FigS3_specification_curve.png')
-figure('Figure S4', 'Uniform-warming scenarios: (a) fewer counted passes in hours of 25 °C or more per summer across 100 sensors; (b) extra counted passes if the 35 bare footpaths had 10% canopy. Values are in Table S15.', f'{FIGDIR}/FigS4_warming_scenarios.png')
+figure('Figure S4', 'Uniform-warming scenarios: fewer counted passes in hours of 25 °C or more per summer across 100 sensors. Values are in Table S15.', f'{FIGDIR}/FigS4_warming_scenarios.png')
 
 # ------------------------------------------------------------------ S7 code
 H('S7 Code and reproducibility', 1)
@@ -427,4 +425,41 @@ doc.core_properties.created = doc.core_properties.modified = datetime.datetime(2
 doc.core_properties.author = ''
 doc.core_properties.last_modified_by = ''
 doc.save(OUT)
+
+# terminology pass: low-canopy (< 10%) and higher-canopy (>= 10%) footpaths; named control sets
+import re, html, zipfile, shutil
+TERMS = [(r'\b([Bb])are–shaded\b', lambda m: ('L' if m.group(1) == 'B' else 'l') + 'ow-canopy'),
+         (r'\bbare and shaded\b', 'low-canopy and higher-canopy'), (r'\bBare and shaded\b', 'Low-canopy and higher-canopy'),
+         (r'\b([Bb])are vs shaded\b', lambda m: ('L' if m.group(1) == 'B' else 'l') + 'ow-canopy vs higher-canopy'),
+         (r'\bshaded vs bare\b', 'higher-canopy vs low-canopy'), (r'\(bare minus shaded\)', '(low-canopy minus higher-canopy)'),
+         (r'\bshaded (footpaths?|segments?|sensors?|ones)\b', r'higher-canopy \1'), (r'\bShaded (footpaths?|segments?|sensors?)\b', r'Higher-canopy \1'),
+         (r'\bbare (footpaths?|segments?|sensors?|label)\b', r'low-canopy \1'), (r'\bBare (footpaths?|segments?|sensors?)\b', r'Low-canopy \1'),
+         (r'\bBare-footpath\b', 'Low-canopy'), (r'× bare\b', '× low-canopy'), (r'\bon bare\b', 'on low-canopy'),
+         (r'regression on bare,', 'regression on low canopy,'), (r'compare bare with', 'compare low-canopy footpaths with'),
+         (r'bare = less than 10% canopy', 'low-canopy = less than 10% canopy'),
+         (r'Two-way FE \+ 5D and building shade', 'Two-way FE + single-scale controls'),
+         (r'with all 5D and building-shade controls at different scales', 'with the multi-scale control set'),
+         (r'“5D” in the design rows means the eight', '“single-scale controls” means the eight'),
+         (r'Bare-versus-rest contrasts at', 'Contrasts of low-canopy footpaths with the rest at'),
+         (r'\bBare < (\d+)% vs rest', r'Below \1% vs rest'), (r'\bbare and other\b', 'low-canopy and other'),
+         (r'Bare = less than 10% canopy; shaded = 10% or more', 'Low canopy = less than 10% canopy; higher canopy = 10% or more'),
+         (r'\(bare ([\d.]+), shaded ([\d.]+)\)', r'(low-canopy \1, higher-canopy \2)'), (r'\bbare minus\b', 'low-canopy minus'),
+         (r'\bbare-footpath difference', 'low-canopy difference'), (r'\((\d+) bare\)', r'(\1 low-canopy)'), (r'\(shaded\)', '(higher canopy)'),
+         (r'\bshaded and low-canopy', 'higher-canopy and low-canopy'), (r'\bshaded \(', 'higher-canopy ('),
+         (r'\bBare\b', 'Low canopy'), (r'\bShaded\b', 'Higher canopy'), (r'\bbare\b', 'low-canopy'), (r'\bshaded\b(?! by)', 'higher-canopy'), (r'regression on low-canopy,', 'regression on a low-canopy indicator,')]
+def _fix(t):
+    t = html.unescape(t)
+    for a, b in TERMS:
+        t = re.sub(a, b, t)
+    return html.escape(t, quote=False)
+tmp = OUT + '.tmp'
+with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+    for it in zin.infolist():
+        data = zin.read(it.filename)
+        if it.filename == 'word/document.xml':
+            x = data.decode('utf-8')
+            x = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + _fix(m.group(2)) + m.group(3), x)
+            data = x.encode('utf-8')
+        zout.writestr(it, data)
+shutil.move(tmp, OUT)
 print('saved', OUT)
