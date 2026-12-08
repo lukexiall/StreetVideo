@@ -1,0 +1,9 @@
+,value
+hours_compared,6619
+first,2022-11-10 11:00:00
+last,2026-11-15 18:00:00
+street_sensors,9
+correlation,0.878
+rmse_degC,2.69
+mean_street_minus_openmeteo_degC,0.41
+extreme_heat_class_agreement,0.945

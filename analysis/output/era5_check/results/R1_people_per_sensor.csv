@@ -1,0 +1,101 @@
+sensor,normal,hot,name
+41,2800.0,2494.0,Flinders La-Swanston St (West)
+4,2590.0,2279.0,Town Hall (West)
+35,2428.0,2093.0,Southbank Promenade
+1,2205.0,2005.0,Bourke Street Mall (North)
+2,2024.0,1748.0,Bourke Street Mall (South)
+24,1906.0,1818.0,Spencer St-Collins St (North)
+84,1804.0,1670.0,Elizabeth St - Flinders St (East) - New footpath
+5,1781.0,1519.0,Princes Bridge
+6,1746.0,1613.0,Flinders Underpass - Myki Barriers
+184,1744.0,1425.0,124 Elizabeth Street
+3,1718.0,1526.0,Melbourne Central
+66,1646.0,1465.0,"QV2 Apartments, 300 Swanston Street"
+47,1541.0,1327.0,Melbourne Central-Elizabeth St (East)
+45,1351.0,1164.0,Little Collins St-Swanston St (East)
+53,1317.0,1170.0,Collins Street (North)
+185,1312.0,1090.0,197 Elizabeth Street
+181,1297.0,1116.0,368 Elizabeth Street
+209,1198.0,1070.0,Flinders Underpass - Walkway
+58,1157.0,1062.0,Bourke St - Spencer St (North)
+25,1043.0,821.0,Melbourne Convention Exhibition Centre
+133,1001.0,925.0,I-Hub Southern Cross Station - Lonsdale Street Entrance - South
+9,938.0,873.0,Southern Cross Station
+135,893.0,767.0,I-Hub Southern Cross Station - Bourke Street Entrance - South
+142,859.0,672.0,Hamer Hall Entrance (COM Pole 1584)
+162,835.0,736.0,iHub 489 Elizabeth Street
+79,828.0,750.0,Flinders St (South)
+108,818.0,748.0,William St - Little Lonsdale St (West)
+29,794.0,637.0,St Kilda Rd-Alexandra Gardens
+19,790.0,738.0,Chinatown-Swanston St (North)
+134,789.0,682.0,I-Hub Southern Cross Station - Bourke Street Entrance - North
+17,784.0,731.0,Collins Place (South)
+67,783.0,703.0,Flinders Ln -Degraves St (South)
+21,770.0,667.0,155-161 Russell Street
+61,757.0,684.0,RMIT Building 14
+63,684.0,576.0,231 Bourke St
+59,671.0,615.0,Building 80 RMIT
+30,620.0,557.0,Lonsdale St (South)
+14,618.0,503.0,Sandridge Bridge
+52,601.0,520.0,Elizabeth St-Lonsdale St (South)
+23,595.0,534.0,Spencer St-Collins St (South)
+18,586.0,546.0,Collins Place (North)
+56,550.0,513.0,Lonsdale St - Elizabeth St (North)
+161,509.0,364.0,Birrarung Marr - COM - Pole 1109
+72,497.0,433.0,Flinders St- ACMI
+68,488.0,407.0,Flinders Ln -Degraves St (North)
+182,464.0,411.0,163 King Street
+40,459.0,408.0,Lonsdale St-Spring St (West)
+36,453.0,421.0,Queen St (West)
+20,450.0,348.0,Chinatown-Lt Bourke St (South)
+48,445.0,358.0,QVM-Queen St (East)
+143,443.0,379.0,"Mounted on Toilet - Spencer Street, Batman Park"
+187,418.0,329.0,RMIT Building 22 - 330 Swanston Street
+69,399.0,348.0,Flinders Ln -Degraves St (Crossing)
+49,382.0,315.0,QVM-Therry St (South)
+117,377.0,340.0,114 Flinders Street Car Park Footpath
+50,371.0,321.0,Faraday St-Lygon St (West)
+39,344.0,334.0,Alfred Place
+12,341.0,244.0,New Quay
+42,325.0,338.0,Grattan St-Swanston St (West)
+31,315.0,277.0,Lygon St (West)
+62,308.0,280.0,La Trobe St (North)
+8,305.0,250.0,Webb Bridge
+141,289.0,263.0,Awning of Nationwide Parking 474 Flinders Street
+109,287.0,257.0,La Trobe St- William St (South)
+77,266.0,179.0,Harbour Esplanade (West) - Pedestrian path
+107,266.0,227.0,Royal Mint 280 William St
+132,261.0,235.0,I-Hub Corner of King Street and Latrobe Street (317-335 King)
+10,260.0,251.0,Victoria Point
+136,252.0,184.0,"COM Pole 1120 - Towards the City, Near Federation Square Bridge"
+70,241.0,227.0,Errol Street (East)
+131,240.0,226.0,I-Hub Corner of King Street and Flinders Street (2-6 King)
+43,239.0,238.0,Monash Rd-Swanston St (West)
+27,227.0,187.0,QV Market-Peel St
+37,206.0,176.0,Lygon St (East)
+51,196.0,179.0,QVM-Franklin St (North)
+87,189.0,163.0,Errol St (West)
+54,186.0,157.0,Lincoln-Swanston (West)
+11,181.0,119.0,Docklands Waterfront City Building Side
+164,179.0,164.0,I-Hub 526 La Trobe Street (Footpath)
+140,168.0,157.0,COM Pole 2837 - Boyd Park
+139,161.0,133.0,COM Pole 1647 - Sandridge Bridge Signal Box
+85,156.0,145.0,Macaulay Rd (North)
+188,154.0,135.0,RMIT Building 51 - 80-92 Victoria Street
+46,127.0,112.0,Pelham St (South)
+44,122.0,107.0,Tin Alley-Swanston St (West)
+137,116.0,95.0,"COM Pole 2353 - Towards the city, NAB Building"
+179,114.0,110.0,61-67 Power Street Southbank
+76,105.0,91.0,Macaulay Rd- Bellair St
+75,102.0,86.0,Spring St- Flinders st (West)
+130,100.0,88.0,I-Hub 892 Bourke Street
+166,99.0,88.0,484 Spencer Street
+86,96.0,82.0,Queensberry St - Errol St (South)
+180,92.0,74.0,"Pumping Station No.2, 330 Macaulay Road"
+167,80.0,90.0,I-Hub 526 La Trobe Street (Crossing)
+165,80.0,71.0,475 Spencer Street
+123,69.0,51.0,Birrarung Marr East - Batman Ave Bridge Entry
+118,46.0,43.0,114 Flinders Street Car Park Crossing
+71,39.0,38.0,Westwood Place
+138,15.0,13.0,"COM Pole 1671 - Enterprize Park, Queens Bridge"
+124,10.0,7.0,Birrarung Marr East - Batman Ave Bridge Entry
