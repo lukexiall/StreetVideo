@@ -38,8 +38,6 @@ ax.legend(frameon=False, loc="lower left")
 ax.grid(axis="y", color=GRID, lw=0.5); ax.set_axisbelow(True); ax.tick_params(length=0, colors=MUTED)
 for sp in ("top", "right"):
     ax.spines[sp].set_visible(False)
-ax.set_title("Fewer pedestrians as it gets hotter, fewest on bare footpaths", loc="left", fontweight="bold",
-             color=INK, fontsize=9)
 fig.tight_layout()
 fig.savefig(f"{OUT}/Fig5_temperature_direct.png", dpi=600, facecolor="white")
 fig.savefig(f"{OUT}/Fig5_temperature_direct.pdf", facecolor="white")
