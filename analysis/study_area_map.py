@@ -70,7 +70,6 @@ ax.set_xlim(bx0 - pad, bx1 + pad); ax.set_ylim(by0 - pad, by1 + pad)
 ax.add_patch(Rectangle((zx0, zy0), zx1 - zx0, zy1 - zy0, fill=False, ec=INK, lw=1.4, ls="--", zorder=6))
 ax.text(zx1 + 120, zy1 - 120, "b", fontsize=14, fontweight="bold", color=INK, va="top", zorder=6)
 scalebar(ax, 2000, "2 km")
-ax.set_title("a  City of Melbourne", loc="left", fontsize=15, fontweight="bold", color=INK)
 
 # panel b: central city
 ax = axes[1]
@@ -81,7 +80,6 @@ canopy.cx[zx0:zx1, zy0:zy1].plot(ax=ax, color=TREE, linewidth=0, alpha=0.9)
 sensors(ax, 90)
 ax.set_xlim(zx0, zx1); ax.set_ylim(zy0, zy1)
 scalebar(ax, 500, "500 m")
-ax.set_title("b  Central city", loc="left", fontsize=15, fontweight="bold", color=INK)
 
 for ax in axes:
     ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([]); ax.set_xlabel(""); ax.set_ylabel("")
@@ -92,7 +90,11 @@ n_b, n_s = int(s.bare.sum()), int((~s.bare).sum())
 handles = [Line2D([], [], marker="o", ls="", ms=10, mfc=BARE, mec="white", label=f"Sensor, bare footpath (< 10% canopy), n = {n_b}"),
            Line2D([], [], marker="o", ls="", ms=10, mfc=SHADE, mec="white", label=f"Sensor, shaded footpath (10%+), n = {n_s}"),
            Patch(fc=TREE, label="Tree canopy 2021"), Patch(fc=FOOT, label="Footpath"), Patch(fc=ROAD, label="Street corridor")]
-fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=11.5, bbox_to_anchor=(0.5, 0.0))
-fig.tight_layout(rect=(0, 0.05, 1, 0.97))
+fig.legend(handles=handles, loc="lower center", ncol=5, frameon=False, fontsize=12.2, bbox_to_anchor=(0.5, 0.01))
+# layout as revised by the authors: equal-height panels, titles on one line, larger legend
+axes[0].set_position([0.040, 0.107, 0.399, 0.781]); axes[0].set_anchor("N")
+axes[1].set_position([0.490, 0.112, 0.466, 0.771]); axes[1].set_anchor("N")
+fig.text(0.040, 0.945, "a  City of Melbourne", fontsize=20, fontweight="bold", color=INK, va="center")
+fig.text(0.490, 0.945, "b  Central city", fontsize=20, fontweight="bold", color=INK, va="center")
 fig.savefig(OUT, dpi=600, facecolor="white"); fig.savefig(os.path.splitext(OUT)[0] + ".pdf", facecolor="white")
 print("saved", OUT)
