@@ -162,7 +162,7 @@ def drop_rows(rows, starts):
 
 # ------------------------------------------------------------------ title
 t = doc.add_paragraph(); r = t.add_run('Supplementary Material'); r.bold = True
-t = doc.add_paragraph(); r = t.add_run('Nonlinear associations between footpath canopy and pedestrian counts in extreme heat: evidence from Melbourne')
+t = doc.add_paragraph(); r = t.add_run('Nonlinear associations between footpath tree canopy and pedestrian counts in extreme heat: Evidence from Melbourne')
 para('Section S1 describes the data. Section S2 gives methods that are summarised in the main text. Sections S3 to S5 report '
      'additional results, Section S6 contains the supplementary figures and Section S7 describes the code. Tables and figures are '
      'numbered in the order in which the main text cites them.')
@@ -211,7 +211,7 @@ para('Table S2 lists the additional checks, what each changes relative to the ma
 S2 = [['Check', 'What changes', 'Results'],
       ['Canopy thresholds', 'Bare-versus-rest contrasts at 5, 10, 15 and 20% canopy; hinge models with a knot at each value', 'Table S4'],
       ['Displacement', 'Hot days (three or more extreme-heat hours between 12:00 and 17:59) against matched days for daytime, evening and whole-day totals; hourly network total of all sensors with year-month × weekday × hour strata and the log number of active sensors', 'Table S4'],
-      ['Placebo', 'Among ordinary hours, an indicator that the same hour tomorrow is extreme heat, with and without today’s temperature band', 'Table S4'],
+      ['Placebo', 'Among non-extreme hours, an indicator that the same hour tomorrow is extreme heat, with and without today’s temperature band', 'Table S4'],
       ['Canopy change within sensor', 'Canopy assigned by period (2011, 2018 and 2021 maps); heat × sensor and heat × period terms, so the canopy term uses only change at the same sensor', 'Table S4'],
       ['Shape of the canopy curve', 'Other knot positions, three and five knots, percentile-based knots and piecewise linear terms', 'Table S7'],
       ['Two-way fixed effects', 'Date-hour and sensor × year-month × hour fixed effects; the canopy terms are identified from different responses in the same hour', 'Tables S7, S12'],
