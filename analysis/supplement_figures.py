@@ -1,9 +1,12 @@
 """Supplementary Figures S1-S4, redrawn with neutral labels for the journal submission.
 
-Usage: python3 analysis/supplement_figures.py <spec_curve_csv> <out_dir>
+Usage: python3 analysis/supplement_figures.py <melbourne_final_dir> <out_dir>
 
-Figures S1, S2 and S4 plot the estimates reported in the supplementary tables (values copied below from the model
-outputs behind Tables S8, S11 and S15); Figure S3 is drawn from spec_curve.csv written by analysis/spec_curve.py.
+All four figures read the model outputs directly:
+  S1  shade_when/shade_by_temperature.csv and shade_when/shade_when.csv (analysis/shade_when.py; Table S8)
+  S2  sun_test/sun_test.csv (analysis/sun_test.py; Table S11)
+  S3  spec_curve/spec_curve.csv (analysis/spec_curve.py)
+  S4  value_future/value_and_future.csv (analysis/value_and_future.py; Table S15)
 Font: Liberation Sans (metric-compatible with Arial). No titles inside the figures; captions carry the titles.
 """
 import os
@@ -15,7 +18,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-SPEC, OUT = sys.argv[1:3]
+RES, OUT = sys.argv[1:3]
+SPEC = f"{RES}/spec_curve/spec_curve.csv"
 os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10})
 INK, MUTED, GRID, BARE, SHADE = "#1a1a1a", "#5f5f5f", "#e3e3e3", "#c08a00", "#1f8a5b"
@@ -27,6 +31,17 @@ def clean(ax):
     ax.grid(axis="y", color=GRID, lw=0.5)
     ax.set_axisbelow(True)
     ax.tick_params(length=0, colors=MUTED)
+
+
+def fp(p):
+    r = round(p, 3)
+    if r == 0:
+        return "p < 0.001"
+    return f"p = {p:.2f}" if p >= 0.1 else f"p = {r:.3f}"
+
+
+def gaps(df, sep="\n"):
+    return [f"gap {g:.1f}{sep}{fp(p)}" for g, p in zip(df.gap_points, df.p_gap)]
 
 
 def paired(ax, labels, bare, shaded, notes, ymax):
@@ -45,13 +60,13 @@ def paired(ax, labels, bare, shaded, notes, ymax):
 
 # Figure S1: gap by temperature band and by time in extreme-heat hours (Table S8)
 fig, (a, b) = plt.subplots(1, 2, figsize=(180 / 25.4, 90 / 25.4), gridspec_kw={"width_ratios": [3, 5]})
-paired(a, ["25–30 °C", "30–35 °C", "≥ 35 °C"], [5.9, 16.6, 32.5], [5.0, 13.2, 29.0],
-       ["gap 0.9\np = 0.21", "gap 3.4\np = 0.031", "gap 3.5\np = 0.16"], 42)
+tb = pd.read_csv(f"{RES}/shade_when/shade_by_temperature.csv").set_index("band").loc[["25-30 degC", "30-35 degC", "35 degC and above"]]
+paired(a, ["25–30 °C", "30–35 °C", "≥ 35 °C"], tb.bare_loss.values, tb.shaded_loss.values, gaps(tb), 42)
 a.set_ylabel("Fewer pedestrians per 100\nin a usual hour", color=MUTED)
 a.set_title("a  By temperature band", loc="left", fontsize=10, color=INK)
+tt = pd.read_csv(f"{RES}/shade_when/shade_when.csv").set_index("group").loc[["weekday", "weekend", "morning 08-11", "midday 12-15", "afternoon 16-18"]]
 paired(b, ["Weekday", "Weekend", "Morning\n08–11", "Midday\n12–15", "Afternoon\n16–18"],
-       [12.6, 21.0, 6.6, 18.7, 15.6], [9.4, 16.9, 5.4, 14.3, 11.8],
-       ["gap 3.1\np = 0.010", "gap 4.1\np = 0.011", "gap 1.2\np = 0.083", "gap 4.4\np = 0.016", "gap 3.8\np = 0.001"], 28)
+       tt.bare_loss.values, tt.shaded_loss.values, gaps(tt), 28)
 b.set_title("b  Extreme-heat hours, by time", loc="left", fontsize=10, color=INK)
 h, l = b.get_legend_handles_labels()
 fig.legend(h, l, frameon=False, fontsize=8.5, loc="lower center", ncol=2)
@@ -62,8 +77,8 @@ plt.close(fig)
 
 # Figure S2: sun test (Table S11)
 fig, a = plt.subplots(figsize=(150 / 25.4, 80 / 25.4))
-paired(a, ["Cloudy", "Partly sunny", "Sunny"], [7.3, 14.2, 20.4], [5.3, 10.5, 16.3],
-       ["gap 2.0, p = 0.015", "gap 3.7, p = 0.001", "gap 4.1, p = 0.087"], 26)
+st = pd.read_csv(f"{RES}/sun_test/sun_test.csv").set_index("sun").loc[["cloudy", "partly", "sunny"]]
+paired(a, ["Cloudy", "Partly sunny", "Sunny"], st.bare_loss.values, st.shaded_loss.values, gaps(st, ", "), 26)
 a.set_ylabel("Fewer pedestrians per 100\nin a usual hour", color=MUTED)
 a.set_xlabel("Extreme-heat hours, thirds of direct solar radiation", color=MUTED)
 a.legend(frameon=False, fontsize=8.5, loc="upper left")
@@ -107,7 +122,8 @@ plt.close(fig)
 
 # Figure S4: uniform-warming scenarios (Table S15)
 sc = ["Today", "+1 °C", "+1.5 °C", "+2 °C", "+3 °C"]
-fewer = [2.55, 3.15, 3.50, 3.87, 4.74]
+vf = pd.read_csv(f"{RES}/value_future/value_and_future.csv").set_index("warming_degC").loc[[0.0, 1.0, 1.5, 2.0, 3.0]]
+fewer = list(vf.passes_lost_per_season.values / 1e6)
 fig, a = plt.subplots(figsize=(110 / 25.4, 75 / 25.4))
 a.bar(sc, fewer, color="#4a4a4a", width=0.6)
 for i, v in enumerate(fewer):

@@ -45,7 +45,7 @@ a.errorbar([], [], fmt="o", ms=4, color=INK, label="Canopy groups (Table 3)")
 y0 = 100 + curve.loc[curve.canopy == 0, "pct"].iloc[0]
 y20 = 100 + curve.loc[curve.canopy == 20, "pct"].iloc[0]
 a.text(0.8, 77.5, f"No canopy: {y0:.0f}", fontsize=8, fontweight="bold", color=BARE)
-a.text(20, y20 + 3.0, f"20% canopy: {y20:.0f}", ha="center", fontsize=8, fontweight="bold", color=SHADE)
+a.text(20, y20 + 4.4, f"20% canopy: {y20:.0f}", ha="center", fontsize=8, fontweight="bold", color=SHADE)
 a.set_ylim(76, 103); a.set_xlim(0, 65)
 a.set_ylabel("Pedestrians counted in an extreme-heat hour\n(per 100 in a usual hour)", color=MUTED)
 a.set_xlabel("Tree canopy over the counted footpath, 2021 (%)", color=MUTED)

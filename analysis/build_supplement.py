@@ -172,10 +172,10 @@ H('S1 Data', 1)
 para('Table S1 lists each data source, its coverage and how it was processed. The main text (Section 2.1) describes the study '
      'area and the analysis sample.')
 S1 = [['Data', 'Source and coverage', 'Processing'],
-      ['Pedestrian counts', 'City of Melbourne Pedestrian Counting System; hourly, 2009–2026; the downloaded files contain no counts from 1 November 2022 to 21 November 2024 (the archive file is labelled to 14 December 2022 but ends on 31 October 2022)',
+      ['Pedestrian counts', 'City of Melbourne Pedestrian Counting System; hourly, 2009–2026, from three files: the 2009–2022 archive (ends on 31 October 2022), counts for 1 November 2022 to 31 December 2024 (released in December 2026) and the current file',
        '100 outdoor sensors of 134 with coordinates; 34 indoor sensors excluded. Outdoor sensors with records: 25 in 2009–2014, 48 in 2015–2019 and 100 in 2022–2026. Sensors are mounted overhead and count passes by direction. An hour with no passes is recorded as zero.'],
       ['Analysis sample', 'Derived from the counts',
-       'November–March, 08:00–18:59. Excludes 1 March 2020 to 31 December 2021, Victorian public holidays and sensor-days with zero counts throughout the daytime window. 809,376 sensor-hours on 1,924 days.'],
+       'November–March, 08:00–18:59. Excludes 1 March 2020 to 31 December 2021, Victorian public holidays and sensor-days with zero counts throughout the daytime window. 1,059,018 sensor-hours on 2,230 days.'],
       ['Weather', 'Open-Meteo historical archive; hourly; CBD point (−37.814, 144.963)',
        'Temperature, precipitation, wind speed, relative humidity, direct and shortwave radiation, cloud cover and apparent temperature, in local time. Hourly 90th-percentile thresholds range from about 21 °C at night to 31.7 °C at 15:00.'],
       ['Temperature check', 'City of Melbourne microclimate sensors; nine street-level sensors',
@@ -230,7 +230,7 @@ para('For each sensor, counts from 2015–2019 were used, or from 2022–2026 fo
      '11:00–14:00. The weekend ratio is the mean weekend count divided by the mean weekday count over 10:00–18:00. Both were '
      'log-transformed and standardised, and k-means clustering with three groups was run with 50 random starts. Clusters '
      'were labelled by their centres: commuter (low weekend ratio; n = 19; medians 1.12 and 0.35), '
-     'leisure (low commute index; n = 48; 0.77 and 0.99) and mixed (similar commute index to commuter, higher weekend ratio; n = 33; 1.14 and 1.06).')
+     'leisure (low commute index; n = 49; 0.77 and 0.99) and mixed (similar commute index to commuter, higher weekend ratio; n = 32; 1.14 and 1.06).')
 H('S2.4 Shadow model and sun test', 2)
 para('Solar position was calculated with the NOAA equations for the 15th of each month from November to March, at the middle '
      'of each hour (UTC+11). Building parts higher than 1 m cast the convex hull of the footprint and of the footprint moved '
@@ -257,8 +257,8 @@ para('Overhead cover was detected on the counted footpath within 25 m of the sen
      'counted, so two sensors under the Batman Avenue bridge (123 and 124) have no detected cover; both are in the '
      'transport-structure exclusion set. Mean cover share was 18.5% (median 13%).')
 H('S2.6 Multilevel model', 2)
-para('The multilevel negative binomial model was fitted with glmmTMB 1.1.8 to the 301,467 sensor-hours in matched strata '
-     '(100 sensors, 1,124 days). The model includes heat × canopy spline (same four knots), heat × café seats, heat × building '
+para('The multilevel negative binomial model was fitted with glmmTMB 1.1.8 to the 360,240 sensor-hours in matched strata '
+     '(100 sensors, 1,251 days). The model includes heat × canopy spline (same four knots), heat × café seats, heat × building '
      'cover, weather, weekday and hour, with a random intercept and random heat slope for each sensor and random intercepts '
      'for year-month and day. All models converged with a positive-definite Hessian. The day intercepts are random effects, '
      'so the overall heat effect is smaller than in the fixed-effects model and is not comparable in level. Sensor '
@@ -266,7 +266,7 @@ para('The multilevel negative binomial model was fitted with glmmTMB 1.1.8 to th
      'of interest is whether the two models give a similar canopy curve (Table S9).')
 H('S2.7 Warming scenarios', 2)
 para('The number of fewer counted passes per summer sums, over the temperature bands, the hours in each band times the band '
-     'estimate times the summed usual hourly count of all sensors (65,504 passes). Warming adds 1, 1.5, 2 or 3 °C to every hour of the 17 complete summers from 2009/10 to 2025/26 and '
+     'estimate times the summed usual hourly count of all sensors (65,334 passes). Warming adds 1, 1.5, 2 or 3 °C to every hour of the 17 complete summers from 2009/10 to 2025/26 and '
      'assumes that pedestrians respond to each band as they do now. Passes are not unique people, and the scenarios are '
      'illustrative (Table S15).')
 H('S2.8 Adelaide models', 2)
@@ -286,7 +286,7 @@ H('S3 Additional Melbourne results', 1)
 panels('Table S3', 'Change in hourly counts by temperature.', [
     ('Panel A. Temperature bands, relative to hours below 25 °C', T['S1'], [3.6, 2.6, 3.4, 2.6, 3.4]),
     ('Panel B. 2 °C bins, shaded and bare footpaths, relative to hours below 22 °C', T['S5'], [3.0, 2.6, 3.0, 3.0, 3.0])],
-    'Matched model. Panel A: in extreme-heat hours, counts were 9.8% lower on weekdays and 17.8% lower at weekends; 5.4% lower in the morning, 14.6% at midday and 12.6% in the afternoon; and 9.3% lower at sensors with café seats within 50 m and 18.8% lower at other sensors (all p < 0.001; Benjamini–Hochberg q < 0.001). Panel B: % change on shaded (10% canopy or more) and bare footpaths; p tests the difference between them. Figure 5 of the main text plots Panel B.')
+    'Matched model. Panel A: in extreme-heat hours, counts were 9.6% lower on weekdays and 18.2% lower at weekends; 5.5% lower in the morning, 15.5% at midday and 12.5% in the afternoon; and 9.8% lower at sensors with café seats within 50 m and 18.7% lower at other sensors (all p < 0.001; Benjamini–Hochberg q < 0.001). Panel B: % change on shaded (10% canopy or more) and bare footpaths; p tests the difference between them. Figure 5 of the main text plots Panel B.')
 s4 = [r[:] for r in T['S3']]
 s4[1][0] = 'Bare < 5% vs rest (23 bare sensors)'
 s4[2][0] = 'Bare < 10% vs rest (35 bare sensors)'
@@ -305,22 +305,22 @@ table('Table S4', 'Canopy thresholds, displacement, placebo and canopy change wi
       'Threshold rows give the % difference in extreme heat between bare and other footpaths. Methods are in Table S2.')
 s5 = drop_rows(T['S2'], ['Weekday', 'Weekends'])
 s5[0] = ['Check', '2015–2019', '2022–2026', 'Change', 'p']
-s5 = [[c.replace('Rain placebo: rain × 2022–26 (rain −6.6% → −19.3%)', 'Rain × 2022–2026 (rain: −6.6% to −19.3%)').replace('Baseline pooled model', 'Pooled model (main)').replace('+ degrees above 35 °C by period: slope change per °C', '+ degrees above 35 °C by period: change in slope per °C') for c in r] for r in s5]
-s5.append(['ERA5 weather only', '−28.2%', '−36.8%', '−12.8', '0.008'])
+s5 = [[c.replace('Rain placebo: rain × 2022–26 (rain −6.7% → −15.2%)', 'Rain × 2022–2026 (rain: −6.7% to −15.2%)').replace('Baseline pooled model', 'Pooled model (main)').replace('+ degrees above 35 °C by period: slope change per °C', '+ degrees above 35 °C by period: change in slope per °C') for c in r] for r in s5]
+s5.append(['ERA5 weather only', '−28.3%', '−32.1%', '−5.5', '0.18'])
 s6 = [r[:] for r in T['S2a']]
 s6[2][0] = 'Without the seven changed sensors'; s6[3][0] = 'Also without the five Pushbox sensors'; s6[4][0] = 'The seven changed sensors only'
 s6[1][0] = 'All 25 common sensors (same model as Panel A, first row)'; s6[0][0] = 'Sensors'
 panels('Table S5', 'Checks on the change over time at 35 °C or more.', [
     ('Panel A. Model checks', s5, [7.4, 2.3, 2.3, 2.0, 2.0]),
     ('Panel B. Sensors with documented equipment changes', s6, [7.2, 1.2, 2.8, 2.8, 2.0])],
-    'Percentages compare hours of 35 °C or more with hours below 25 °C in each period. Change and p refer to the period interaction (log-points). 25 common sensors unless stated. In Panel B, the period interaction was −10.7 log-points with all 25 sensors and −11.4 log-points without the seven changed sensors (Section S2.1). Results by time of week are in Table 2 of the main text. The rows “Drop all of 2022” (25 sensors) and “All sensors active in each period” (100 sensors) are separate models whose estimates agree to one decimal place (−27.90% vs −27.88%; −35.34% vs −35.32%; −10.90 vs −10.89 log-points; p = 0.024 vs 0.020). ERA5 weather only: hourly temperature, rain, wind and humidity from the Open-Meteo archive with models = era5 (download_weather_era5.py), with thresholds recomputed. With ERA5 weather, the extreme-heat effect was −11.9% (main −11.7%), bare footpaths had 3.8% fewer pedestrians than shaded footpaths in extreme heat (p = 0.006; main 3.9%), and the 0–20% canopy difference was 7.8% (p = 0.001; main 8.2%).')
+    'Percentages compare hours of 35 °C or more with hours below 25 °C in each period. Change and p refer to the period interaction (log-points). 25 common sensors unless stated. In Panel B, the period interaction was −5.2 log-points with all 25 sensors and −6.0 log-points without the seven changed sensors (Section S2.1). Results by time of week are in Table 2 of the main text. ERA5 weather only: hourly temperature, rain, wind and humidity from the Open-Meteo archive with models = era5 (download_weather_era5.py), with thresholds recomputed. With ERA5 weather, the extreme-heat effect was −12.2% (main −12.1%), bare footpaths had 3.6% fewer pedestrians than shaded footpaths in extreme heat (p = 0.011; main 3.7%), and the 0–20% canopy difference was 7.1% (p = 0.004; main 7.6%).')
 
 # landscape section for Table S6
 new = doc.add_section(); new.orientation = WD_ORIENT.LANDSCAPE; new.page_width, new.page_height = Mm(279.4), Mm(215.9)
 s7 = [r[:] for r in T['S2b']]
 s7[0] = ['ID', 'Location', 'First record', 'Sensor-hours 2009–2014', 'Sensor-hours 2015–2019', 'Sensor-hours 2022–2026', 'Installed (metadata)', 'Device note (metadata)', 'Count shift at change']
 table('Table S6', 'The 25 sensors counted in all three periods.', s7, [1.1, 5.0, 2.2, 2.4, 2.4, 2.4, 2.6, 4.0, 3.0],
-      'First record is the first hourly count in the published files. Sensor-hours are the analysis sample in each period (November–March, 08:00–18:59, excluding public holidays); 2022–2026 covers January–March 2022, 22 November 2024 to 31 March 2025, November 2025 to March 2026 and 1–15 November 2026. The November 2026 hours are in the full dataset but in no model: they had no extreme-heat hours (maximum 28.0 °C), and no matched stratum contained more than one temperature band. Installation date and device note come from the City of Melbourne sensor-location metadata. Count shift is the change in daily counts at the sensor relative to the 18 sensors without a device note, 56 days after against 56 days before the change (95% CI). Over the same windows, the median absolute shift at the 18 reference sensors was 5–13%. Alfred Place (39) has records from August 2014; its 2019 metadata date is a device upgrade. Pushbox upgrades concern the communications box. Sensors were selected on data coverage only, not on heat effects or canopy.')
+      'First record is the first hourly count in the published files. Sensor-hours are the analysis sample in each period (November–March, 08:00–18:59, excluding public holidays); 2022–2026 covers January–March 2022, the warm seasons from November 2022 to March 2026 and 1–15 November 2026. The November 2026 hours are in the full dataset but in no model: they had no extreme-heat hours (maximum 28.0 °C), and no matched stratum contained more than one temperature band. Installation date and device note come from the City of Melbourne sensor-location metadata. Count shift is the change in daily counts at the sensor relative to the 18 sensors without a device note, 56 days after against 56 days before the change (95% CI). Over the same windows, the median absolute shift at the 18 reference sensors was 5–13%. Alfred Place (39) has records from August 2014; its 2019 metadata date is a device upgrade. Pushbox upgrades concern the communications box. Sensors were selected on data coverage only, not on heat effects or canopy.')
 new = doc.add_section(); new.orientation = WD_ORIENT.PORTRAIT; new.page_width, new.page_height = Mm(215.9), Mm(279.4)
 
 s8 = [r[:] for r in T['S16']]
@@ -332,7 +332,7 @@ s11[0] = ['Design', 'Sensor-hours', '0% → 20%', 'p', '20% → 45%', 'p', 'Nonl
 panels('Table S7', 'Robustness of the canopy curve.', [
     ('Panel A. Alternative curve shapes: predicted % change in extreme-heat hours', s8, [3.6, 2.0, 2.0, 2.0, 2.0, 2.6, 1.8]),
     ('Panel B. Stricter designs: change in the heat effect between canopy levels (log-points, 95% CI)', s11, [3.2, 2.0, 3.0, 1.7, 3.0, 1.5, 1.6])],
-    'Matched model with heat × café seats, heat × building cover and weather unless stated. Panel A: Wald χ² for the nonlinear terms of the main spline 19.0 (df 2); across the nonlinear specifications, the change from 20% to 45% canopy ranged from −0.7 to −2.7 log-points (p = 0.03–0.72). Panel B: four-knot spline; two-way FE = date-hour and sensor × year-month × hour fixed effects. The 0–20% difference is consistent across designs; above 20% the estimates are small and imprecise.')
+    'Matched model with heat × café seats, heat × building cover and weather unless stated. Panel A: Wald χ² for the nonlinear terms of the main spline 18.3 (df 2); across the nonlinear specifications, the change from 20% to 45% canopy ranged from −1.0 to −2.9 log-points (p = 0.02–0.60). Panel B: four-knot spline; two-way FE = date-hour and sensor × year-month × hour fixed effects. The 0–20% difference is consistent across designs; above 20% the estimates are small and imprecise.')
 s9 = [r[:] for r in T['S4']]
 s9[0] = ['Hours', 'Bare', 'Shaded', 'Gap', 'p', 'q']
 table('Table S8', 'Fewer pedestrians per 100 in a usual hour, on bare and shaded footpaths.', s9, [5.0, 2.0, 2.0, 2.0, 2.0, 2.0],
@@ -354,9 +354,10 @@ panels('Table S10', 'Built environment and location types.', [
     ('Panel B. Bare-footpath difference with all 5D and building-shade controls at different scales', T['S7'], [3.0, 4.3, 4.3, 4.3]),
     ('Panel C. Heat effect and low-canopy difference by location type', [['Comparison', 'Estimate', 'p']] + loc, [11.0, 2.8, 2.2]),
     ('Panel D. 5D profiles of bare and shaded footpaths', D5, [7.0, 3.0, 3.0, 3.0])],
-    'Panel A: regression of log usual pedestrian volume on standardised 5D measures (n = 100, R² = 0.55, robust standard errors); VIF = variance inflation factor. Panel B: log-points, two-way fixed effects with heat × all nine 5D measures and building shade at each combination of scales. With eight single-scale measures (floor-area ratio, land-use entropy and businesses within 100 m, street segments within 200 m, distance to tram, distance to centre, mean building height and tall-building share) added one at a time to the matched model, the estimates were: density −3.7, diversity −3.9, destinations −4.0, design −4.0, distance to tram −3.9, distance to centre −4.4, mean building height −3.7 and tall-building share −3.7; with all together −4.1 (all p ≤ 0.010). Panel C: log-points, pooled matched model; location types are defined in Section S2.3. Panel D: standardised difference = difference in means divided by the pooled standard deviation (bare minus shaded).')
+    'Panel A: regression of log usual pedestrian volume on standardised 5D measures (n = 100, R² = 0.55, robust standard errors); VIF = variance inflation factor. Panel B: log-points, two-way fixed effects with heat × all nine 5D measures and building shade at each combination of scales. With eight single-scale measures (floor-area ratio, land-use entropy and businesses within 100 m, street segments within 200 m, distance to tram, distance to centre, mean building height and tall-building share) added one at a time to the matched model, the estimates were: density −3.4, diversity −3.7, destinations −3.7, design −3.8, distance to tram −3.7, distance to centre −4.2, mean building height −3.5 and tall-building share −3.5; with all together −3.8 (all p ≤ 0.016). Panel C: log-points, pooled matched model; location types are defined in Section S2.3. Panel D: standardised difference = difference in means divided by the pooled standard deviation (bare minus shaded).')
 s16 = [r[:] for r in T['S9']]
-s16 = [[c.replace('Gap, cloudy extreme-heat hours (points; bare 7.3 vs shaded 5.3)', 'Gap, cloudy extreme-heat hours (bare 7.3, shaded 5.3)').replace('Gap, partly sunny (14.2 vs 10.5)', 'Gap, partly sunny (bare 14.2, shaded 10.5)').replace('Gap, sunny (20.4 vs 16.3)', 'Gap, sunny (bare 20.4, shaded 16.3)') for c in r] for r in s16]
+import re as _re
+s16 = [[_re.sub(r'^Gap, (partly sunny|sunny) \(([\d.]+) vs ([\d.]+)\)$', r'Gap, \1 (bare \2, shaded \3)', c.replace('(points; bare ', '(bare ').replace(' vs shaded ', ', shaded ')) for c in r] for r in s16]
 table('Table S11', 'Sun test and within-footpath shadow test.', s16, [10.6, 2.8, 2.6],
       'Gap rows: fewer pedestrians per 100 in a usual hour, bare minus shaded footpaths. Other rows in log-points; within-footpath rows per 10 points of footpath in shade. Methods are in Section S2.4. See also Figure S2.')
 s17 = [r[:] for r in T['S8']]
@@ -371,11 +372,11 @@ for r in T['S14'][1:]:
 panels('Table S12', 'Robustness of the bare-footpath difference and covered sites.', [
     ('Panel A. Designs, inference and specification curve', s17, [7.6, 2.6, 3.2, 2.6]),
     ('Panel B. Covered sites and overhead cover', s18, [7.6, 1.4, 2.6, 2.6, 1.8])],
-    'Log-points; bare = less than 10% canopy. Panel A: “5D” in the design rows means the eight single-scale built-environment measures listed in the Table S10 note. Time-matched rows by period count the sensors that contribute to the estimate in that period. Location-level rows give permutation p-values. Median per-sensor heat effect by quartile of usual volume (shaded vs bare, log-points): quietest (10–190 passes per hour) −10.2 vs −18.6; second (197–446) −12.8 vs −15.1; third (448–833) −8.2 vs −12.5; busiest (842–2,822) −13.0 vs −11.4. Panel B: difference rows in the first block compare bare with other footpaths. Overhead cover is detected from the 2018 point cloud (Section S2.5). One sensor has no cover estimate, so the four groups sum to 99. 28 sensors had at least 25% cover, including 15 of the 34 low-canopy sensors with a cover estimate.')
+    'Log-points; bare = less than 10% canopy. Panel A: “5D” in the design rows means the eight single-scale built-environment measures listed in the Table S10 note. Time-matched rows by period count the sensors that contribute to the estimate in that period. Location-level rows give permutation p-values. Median per-sensor heat effect by quartile of usual volume (shaded vs bare, log-points): quietest (10–201 passes per hour) −13.3 vs −19.7; second (204–441) −14.4 vs −17.7; third (447–849) −9.5 vs −14.8; busiest (881–2,832) −13.0 vs −10.1. Panel B: difference rows in the first block compare bare with other footpaths. Overhead cover is detected from the 2018 point cloud (Section S2.5). One sensor has no cover estimate, so the four groups sum to 99. 28 sensors had at least 25% cover, including 15 of the 34 low-canopy sensors with a cover estimate.')
 panels('Table S13', 'Difference between canopy-measurement scales in Melbourne and Adelaide.', [
     ('Panel A. Melbourne', T['S12b'], [6.4, 2.6, 4.2, 2.8]),
     ('Panel B. Adelaide', T['S15'], [5.2, 2.4, 3.2, 2.4, 2.8])],
-    'Log-points. Panel A: low canopy = the 35 sensors with the least canopy at each scale; stacked model (Table S2). Correlation of footpath canopy with the canopy share of all land within 50, 100 and 250 m: 0.65, 0.54 and 0.33. Linear slopes per standard deviation of canopy (log-points): footpath 0.97 (p = 0.14), 50 m 1.08 (p = 0.17), 100 m 0.37 (p = 0.68), 250 m 0.96 (p = 0.24). Of the 35 sensors with the least footpath canopy, 28, 25 and 18 were also among the 35 lowest within 50, 100 and 250 m; the 35 lowest at 50, 100 and 250 m had median footpath canopy of 2.5%, 3.6% and 8.7%. Panel B: low canopy = the 52 segments with the least canopy at each scale; stacked Poisson model with segment × season × window fixed effects and date-clustered errors. Segment placement is described in Section S2.8. With four streets, low-canopy sets at 100–250 m largely coincide with whole streets, so the scales cannot be separated. In the free fit, the 100 m and 250 m measures select the same 52 segments, so their estimates are identical.')
+    'Log-points. Panel A: low canopy = the 35 sensors with the least canopy at each scale; stacked model (Table S2). Correlation of footpath canopy with the canopy share of all land within 50, 100 and 250 m: 0.65, 0.54 and 0.33. Linear slopes per standard deviation of canopy (log-points): footpath 0.83 (p = 0.21), 50 m 0.74 (p = 0.35), 100 m −0.15 (p = 0.86), 250 m 0.58 (p = 0.48). Of the 35 sensors with the least footpath canopy, 28, 25 and 18 were also among the 35 lowest within 50, 100 and 250 m; the 35 lowest at 50, 100 and 250 m had median footpath canopy of 2.5%, 3.6% and 8.7%. Panel B: low canopy = the 52 segments with the least canopy at each scale; stacked Poisson model with segment × season × window fixed effects and date-clustered errors. Segment placement is described in Section S2.8. With four streets, low-canopy sets at 100–250 m largely coincide with whole streets, so the scales cannot be separated. In the free fit, the 100 m and 250 m measures select the same 52 segments, so their estimates are identical.')
 
 # ------------------------------------------------------------------ S4 Adelaide
 H('S4 Additional Adelaide results', 1)
@@ -397,7 +398,7 @@ table('Table S15', 'Uniform-warming scenarios.', s23, [3.4, 5.0, 4.2],
 # ------------------------------------------------------------------ S6 figures
 H('S6 Supplementary figures', 1)
 figure('Figure S1', 'Fewer pedestrians per 100 in a usual hour on bare (< 10% canopy) and shaded footpaths, (a) by temperature band and (b) by time in extreme-heat hours. Values are in Table S8.', f'{FIGDIR}/FigS1_gap_by_temperature_and_time.png')
-figure('Figure S2', 'Sun test: fewer pedestrians per 100 in a usual hour on bare and shaded footpaths, by thirds of direct solar radiation in extreme-heat hours. The difference between the sunny and cloudy gaps was not significant (p = 0.39; Table S11).', f'{FIGDIR}/FigS2_sun_test.png', 14)
+figure('Figure S2', 'Sun test: fewer pedestrians per 100 in a usual hour on bare and shaded footpaths, by thirds of direct solar radiation in extreme-heat hours. The difference between the sunny and cloudy gaps was not significant (p = 0.43; Table S11).', f'{FIGDIR}/FigS2_sun_test.png', 14)
 figure('Figure S3', 'Specification curve: difference between bare and shaded footpaths in extreme heat in 96 models (log-points, 95% CI). Gold = p < 0.05; circle = main model. The lower panel shows the choices in each model.', f'{FIGDIR}/FigS3_specification_curve.png')
 figure('Figure S4', 'Uniform-warming scenarios: fewer counted passes in hours of 25 °C or more per summer across 100 sensors. Values are in Table S15.', f'{FIGDIR}/FigS4_warming_scenarios.png')
 

@@ -1,0 +1,27 @@
+C1 bare (<5%) vs rest: extra change in heat                     -5.03 [ -8.94,  -0.95] p=0.0162
+C1 bare (<10%) vs rest: extra change in heat                    -3.60 [ -6.29,  -0.84] p=0.0108
+C1 bare (<15%) vs rest: extra change in heat                    -3.04 [ -5.64,  -0.37] p=0.0260
+C1 bare (<20%) vs rest: extra change in heat                    -2.78 [ -5.30,  -0.19] p=0.0357
+C1 hinge 5%: slope below knot (per 10 pts)                       9.81 [ -0.06,  19.68] p=0.0514
+C1 hinge 5%: slope above knot (per 10 pts)                       0.06 [ -0.81,   0.93] p=0.8931
+C1 hinge 10%: slope below knot (per 10 pts)                      7.73 [  2.82,  12.63] p=0.0020
+C1 hinge 10%: slope above knot (per 10 pts)                     -0.62 [ -1.56,   0.32] p=0.1992
+C1 hinge 15%: slope below knot (per 10 pts)                      5.38 [  2.50,   8.25] p=0.0003
+C1 hinge 15%: slope above knot (per 10 pts)                     -1.04 [ -1.99,  -0.10] p=0.0310
+C1 hinge 20%: slope below knot (per 10 pts)                      3.75 [  1.77,   5.73] p=0.0002
+C1 hinge 20%: slope above knot (per 10 pts)                     -1.26 [ -2.27,  -0.26] p=0.0135
+C2 hot day: daytime total 08-18                                -11.10 [-13.20,  -8.95] p=0.0000
+C2 hot day: evening total 19-22                                 -5.29 [ -8.83,  -1.62] p=0.0051
+C2 hot day: whole day 08-22                                     -9.93 [-11.89,  -7.93] p=0.0000
+C2 network: total of all sensors, extreme-heat hour            -12.10 [-13.81, -10.35] p=0.0000
+C3 placebo: ordinary hour, tomorrow is extreme heat             -1.73 [ -2.98,  -0.46] p=0.0076
+C4 {'hours_compared': 6619, 'first': '2022-11-10 11:00:00', 'last': '2026-11-15 18:00:00', 'street_sensors': 9, 'correlation': np.float64(0.878), 'rmse_degC': np.float64(2.69), 'mean_street_minus_openmeteo_degC': np.float64(0.41), 'extreme_heat_class_agreement': np.float64(0.945)}
+C5 extreme heat effect: weekday                                -10.21 [-12.19,  -8.19] p=0.0000
+C5 extreme heat effect: weekend                                -17.81 [-21.51, -13.93] p=0.0000
+C5 extreme heat effect: morning 08-11                           -6.73 [ -9.20,  -4.20] p=0.0000
+C5 extreme heat effect: midday 12-15                           -15.26 [-17.74, -12.70] p=0.0000
+C5 extreme heat effect: afternoon 16-18                        -12.15 [-14.45,  -9.79] p=0.0000
+C5 extreme heat effect: commercial                             -10.09 [-11.77,  -8.37] p=0.0000
+C5 extreme heat effect: other                                  -18.12 [-21.03, -15.10] p=0.0000
+saved analysis/output/era5_check/checks
+C3 placebo, controlling for today's temperature band            -0.74 [ -1.98,   0.52] p=0.2469
