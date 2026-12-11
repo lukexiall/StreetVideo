@@ -1,14 +1,14 @@
 "quantity","value"
-"nonlinearity Wald chi2 (df 2)",15.165865562234
-"nonlinearity p",0.000509066052276408
-"gain 0 to 20% canopy (log-points)",8.25953860071423
-"gain p",2.51611560951354e-05
-"heat x bare (log-points)",-5.90665345843304
-"heat x bare p",5.64749223376701e-05
-"SD random heat slope, no canopy (log-points)",6.7465544193891
-"SD random heat slope, with canopy spline",6.07931618369312
-"share of slope variance explained by canopy",0.188019859482029
-"mean heat effect, no canopy terms (%)",-3.41760888090964
-"AIC M0",4135381.80763513
-"AIC M1",4135370.29787254
-"AIC M2",4135370.76176804
+"nonlinearity Wald chi2 (df 2)",13.6858885559373
+"nonlinearity p",0.00106695735146878
+"gain 0 to 20% canopy (log-points)",7.56078319678268
+"gain p",7.85562204525596e-05
+"heat x bare (log-points)",-5.33503537268276
+"heat x bare p",0.000202488020313179
+"SD random heat slope, no canopy (log-points)",6.60326596026576
+"SD random heat slope, with canopy spline",6.03847845730914
+"share of slope variance explained by canopy",0.163747434653028
+"mean heat effect, no canopy terms (%)",-4.18407668161772
+"AIC M0",4916886.13440917
+"AIC M1",4916876.53829309
+"AIC M2",4916877.15085227

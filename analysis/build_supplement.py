@@ -340,7 +340,7 @@ table('Table S8', 'Fewer pedestrians per 100 in a usual hour, on bare and shaded
 s9m = [[c.replace('6.7 / 6.1', '6.75 / 6.08').replace('| 19%', '19%') for c in r] for r in T['S17']]
 s9m = [[('18.8%' if c == '19%' else c) for c in r] for r in s9m]
 table('Table S9', 'Multilevel negative binomial model compared with the fixed-effects model.', s9m, [6.4, 5.0, 4.6],
-      'Methods are in Section S2.6. Heat effects are not comparable in level between the two models. Share explained = 1 − (6.08 / 6.75)².')
+      'Methods are in Section S2.6. Heat effects are not comparable in level between the two models. Share explained = 1 − (6.04 / 6.60)².')
 loc = [r for r in T['S12'] if r[0].startswith('Location type')]
 loc = [[r[0].replace('Location type: ', '').replace('heat effect', 'Heat effect').replace('low-canopy', 'Low-canopy'), r[1], r[2]] for r in loc]
 D5 = [['Measure', 'Bare (median, n = 35)', 'Shaded (median, n = 65)', 'Standardised difference'],
