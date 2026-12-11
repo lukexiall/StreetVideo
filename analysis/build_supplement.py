@@ -460,6 +460,9 @@ with zipfile.ZipFile(OUT) as zin, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED
         if it.filename == 'word/document.xml':
             x = data.decode('utf-8')
             x = re.sub(r'(<w:t(?: [^>]*)?>)([^<]*)(</w:t>)', lambda m: m.group(1) + _fix(m.group(2)) + m.group(3), x)
+            # plain punctuation: short hyphen for dashes and minus signs, "to" for arrows
+            x = x.replace('\u2013', '-').replace('\u2014', '-').replace('\u2212', '-')
+            x = re.sub(r' *\u2192 *', ' to ', x)
             data = x.encode('utf-8')
         zout.writestr(it, data)
 shutil.move(tmp, OUT)
