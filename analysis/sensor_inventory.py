@@ -41,7 +41,15 @@ new = pd.read_csv(f"{RAW}/pedestrian_counts_latest.csv",
 new["dt"] = pd.to_datetime(new.sensing_date) + pd.to_timedelta(new.hourday, unit="h")
 new = new.rename(columns={"pedestriancount": "count"})
 
-cnt = pd.concat([old[["location_id", "dt", "count"]], new[["location_id", "dt", "count"]]], ignore_index=True)
+# 1 Nov 2022 - 31 Dec 2024 file released by the City of Melbourne in Dec 2026 (fills the gap between the two files)
+parts = [old[["location_id", "dt", "count"]]]
+for gf in glob.glob(f"{RAW}/pedestrian_counts_2022_2024/*.csv"):
+    gap = pd.read_csv(gf)
+    gap.columns = [x.strip().lstrip("\ufeff") for x in gap.columns]
+    gap["dt"] = pd.to_datetime(gap.Sensing_Date) + pd.to_timedelta(gap.HourDay, unit="h")
+    parts.append(gap.rename(columns={"Location_ID": "location_id", "PedestrianCount": "count"})[["location_id", "dt", "count"]])
+parts.append(new[["location_id", "dt", "count"]])
+cnt = pd.concat(parts, ignore_index=True)
 cnt = cnt.drop_duplicates(["location_id", "dt"])
 print("hourly records:", len(cnt), "sensors:", cnt.location_id.nunique(), flush=True)
 

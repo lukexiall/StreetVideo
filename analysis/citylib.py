@@ -31,7 +31,18 @@ def melbourne(mel_raw, mel_inv):
                       usecols=["location_id", "sensing_date", "hourday", "pedestriancount"])
     new["dt"] = pd.to_datetime(new.sensing_date) + pd.to_timedelta(new.hourday, unit="h")
     new = new.rename(columns={"location_id": "sensor", "pedestriancount": "count"})
-    c = pd.concat([old[["sensor", "dt", "count"]], new[["sensor", "dt", "count"]]]).drop_duplicates(["sensor", "dt"])
+    # 1 Nov 2022 - 31 Dec 2024, released by the City of Melbourne in Dec 2026 to fill the gap between the two files
+    # (attachment of the counts-per-hour dataset; identical to the latest file where the two overlap)
+    gap_files = glob.glob(f"{mel_raw}/pedestrian_counts_2022_2024/*.csv")
+    parts = [old[["sensor", "dt", "count"]]]
+    if gap_files:
+        gap = pd.read_csv(gap_files[0])
+        gap.columns = [x.strip().lstrip("\ufeff") for x in gap.columns]
+        gap["dt"] = pd.to_datetime(gap.Sensing_Date) + pd.to_timedelta(gap.HourDay, unit="h")
+        gap = gap.rename(columns={"Location_ID": "sensor", "PedestrianCount": "count"})
+        parts.append(gap[["sensor", "dt", "count"]])
+    parts.append(new[["sensor", "dt", "count"]])
+    c = pd.concat(parts).drop_duplicates(["sensor", "dt"])
     inv = pd.read_csv(mel_inv)
     c = c[c.sensor.isin(inv[inv.location_type == "Outdoor"].location_id)]
     w = pd.read_csv(f"{mel_raw}/weather_hourly.csv").merge(
