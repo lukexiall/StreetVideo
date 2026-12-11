@@ -1,0 +1,59 @@
+layers loaded
+          commute_index  weekend_ratio   n
+purpose                                   
+commuter           1.12           0.35  19
+leisure            0.77           0.99  49
+mixed              1.14           1.06  32
+validation: n = 100, R2 = 0.55
+                        Estimate  Std. Error  Pr(>|t|)
+Coefficient                                           
+Intercept                  5.987       0.078     0.000
+z_jobs_ha_200              0.084       0.114     0.466
+z_dwellings_ha_200         0.061       0.079     0.439
+z_land_use_mix_200        -0.132       0.117     0.264
+z_consumer_jobs_ha_200     0.480       0.089     0.000
+z_intersections_200        0.021       0.116     0.856
+z_footpath_width_m_50      0.206       0.168     0.224
+z_hw_ratio_50             -0.219       0.106     0.041
+z_dist_train_m            -0.397       0.080     0.000
+z_dist_tram_m             -0.305       0.070     0.000
+VIF: {'jobs_ha_200': np.float64(2.2), 'dwellings_ha_200': np.float64(1.6), 'land_use_mix_200': np.float64(2.3), 'consumer_jobs_ha_200': np.float64(2.4), 'intersections_200': np.float64(1.8), 'footpath_width_m_50': np.float64(1.4), 'hw_ratio_50': np.float64(1.2), 'dist_train_m': np.float64(1.5), 'dist_tram_m': np.float64(1.6)}
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 100 micro 25: heat x bare -2.26 (se 0.98) p=0.0215
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 100 micro 50: heat x bare -2.54 (se 0.97) p=0.0087
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 100 micro 100: heat x bare -2.53 (se 1.04) p=0.0145
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 200 micro 25: heat x bare -2.11 (se 1.21) p=0.0823
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 200 micro 50: heat x bare -2.28 (se 1.15) p=0.0483
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 200 micro 100: heat x bare -2.24 (se 1.26) p=0.0767
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 400 micro 25: heat x bare -3.54 (se 1.25) p=0.0047
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 400 micro 50: heat x bare -3.64 (se 1.28) p=0.0044
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M1 meso 400 micro 100: heat x bare -3.28 (se 1.31) p=0.0125
+M2 commuter  (19 sensors): heat -5.1% p=0.0002
+M3 commuter  bare 5: heat x bare 0.30 p=0.8387
+M2 mixed     (32 sensors): heat -16.4% p=0.0000
+M3 mixed     bare 10: heat x bare -5.22 p=0.0085
+M2 leisure   (49 sensors): heat -12.2% p=0.0000
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+M3 leisure   bare 20: heat x bare -2.28 p=0.1522
+M4 commuter : >=35 loss -13.4% -> -22.1%, change -10.6 p=0.0645
+M4 mixed    : >=35 loss -36.9% -> -38.6%, change -2.7 p=0.7134
+M4 leisure  : >=35 loss -28.1% -> -31.1%, change -4.3 p=0.2238
+saved

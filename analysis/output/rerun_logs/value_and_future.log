@@ -1,0 +1,8 @@
+complete warm seasons: 2009/2010 to 2025/2026 (n = 17)
+normal hourly passes: all 100 sensors 65334; 35 bare sensors 22472 (35 sensors)
++0.0 degC: hours 25-30   255, 30-35  110, >=35   32 | lost  2.56 M passes (1.00x) | kept by shading bare    158 k | value kept AUD 40-266 k
++1.0 degC: hours 25-30   291, 30-35  135, >=35   44 | lost  3.15 M passes (1.23x) | kept by shading bare    193 k | value kept AUD 49-324 k
++1.5 degC: hours 25-30   310, 30-35  148, >=35   52 | lost  3.50 M passes (1.37x) | kept by shading bare    213 k | value kept AUD 54-357 k
++2.0 degC: hours 25-30   331, 30-35  161, >=35   61 | lost  3.88 M passes (1.52x) | kept by shading bare    233 k | value kept AUD 59-392 k
++3.0 degC: hours 25-30   379, 30-35  188, >=35   83 | lost  4.74 M passes (1.85x) | kept by shading bare    280 k | value kept AUD 71-470 k
+saved

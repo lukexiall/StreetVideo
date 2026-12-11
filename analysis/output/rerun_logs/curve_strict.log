@@ -1,0 +1,13 @@
+analysis sample: 1,059,018 sensor-hours, 100 sensors, 2230 days
+matched sample (main model): 360,240 sensor-hours, 100 sensors, 1251 days
+{'design': 'A matched strata (main)', 'n_sensor_hours': 360240, 'change_0_to_20': np.float64(7.34), 'ci_0_to_20': '2.8 to 11.9', 'p_0_to_20': np.float64(0.0015), 'change_20_to_45': np.float64(-2.19), 'ci_20_to_45': '-4.4 to 0.1', 'p_20_to_45': np.float64(0.0573), 'nonlinear_p': np.float64(0.00011)}
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+{'design': 'B two-way FE (date-hour; sensor x year-month x hour)', 'n_sensor_hours': 1059018, 'change_0_to_20': np.float64(5.96), 'ci_0_to_20': '1.0 to 10.9', 'p_0_to_20': np.float64(0.0185), 'change_20_to_45': np.float64(-1.65), 'ci_20_to_45': '-3.8 to 0.5', 'p_20_to_45': np.float64(0.1349), 'nonlinear_p': np.float64(5e-05)}
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+{'design': 'C two-way FE + 5D and building shade', 'n_sensor_hours': 1059018, 'change_0_to_20': np.float64(4.18), 'ci_0_to_20': '0.3 to 8.1', 'p_0_to_20': np.float64(0.0365), 'change_20_to_45': np.float64(-0.61), 'ci_20_to_45': '-2.3 to 1.0', 'p_20_to_45': np.float64(0.4694), 'nonlinear_p': np.float64(0.00496)}
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/formula/model_matrix.py:346: UserWarning: 23 singleton fixed effect(s) dropped from the model.
+  warnings.warn(f"{n_dropped} {reason} dropped from the model.")
+{'design': 'D two-way FE, time-matched canopy', 'n_sensor_hours': 1059018, 'change_0_to_20': np.float64(5.88), 'ci_0_to_20': '1.5 to 10.2', 'p_0_to_20': np.float64(0.008), 'change_20_to_45': np.float64(-1.92), 'ci_20_to_45': '-4.2 to 0.4', 'p_20_to_45': np.float64(0.1041), 'nonlinear_p': np.float64(0.00077)}
+saved

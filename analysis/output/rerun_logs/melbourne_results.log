@@ -1,0 +1,39 @@
+sample: 1,059,018 sensor-hours, 100 sensors, 2230 days, P90 threshold at 3pm 31.7 degC
+R1   Extreme heat (P90), all years 2009-2026        -12.1%  [ -14.4,   -9.8]  p=0.0000
+R1   Extreme heat (P90), 2022 onwards               -12.7%  [ -15.9,   -9.4]  p=0.0000
+R1 raw: average sensor-hour 653 normal vs 574 in extreme heat; all 100 sensors together 7955 fewer people per extreme-heat hour
+R2   25_30 vs <25 degC, all years                    -5.3%  [  -6.3,   -4.3]  p=nan
+R2   30_35 vs <25 degC, all years                   -14.8%  [ -16.3,  -13.3]  p=nan
+R2   ge35 vs <25 degC, all years                    -29.7%  [ -32.3,  -27.0]  p=nan
+R2   25_30 vs <25 degC, 2022+                        -6.2%  [  -8.0,   -4.3]  p=nan
+R2   30_35 vs <25 degC, 2022+                       -16.5%  [ -19.2,  -13.7]  p=nan
+R2   ge35 vs <25 degC, 2022+                        -33.0%  [ -38.0,  -27.7]  p=nan
+R3   25_30 vs <25 degC, 2009-2014 (same 25 sensors)   -3.8%  [  -5.2,   -2.4]  p=nan
+R3   30_35 vs <25 degC, 2009-2014 (same 25 sensors)  -13.3%  [ -15.6,  -10.9]  p=nan
+R3   ge35 vs <25 degC, 2009-2014 (same 25 sensors)  -27.4%  [ -31.0,  -23.7]  p=nan
+R3   25_30 vs <25 degC, 2015-2019 (same 25 sensors)   -4.9%  [  -6.4,   -3.3]  p=nan
+R3   30_35 vs <25 degC, 2015-2019 (same 25 sensors)  -14.0%  [ -16.2,  -11.7]  p=nan
+R3   ge35 vs <25 degC, 2015-2019 (same 25 sensors)  -27.7%  [ -31.0,  -24.2]  p=nan
+R3   25_30 vs <25 degC, 2022-2026 (same 25 sensors)   -6.5%  [  -8.5,   -4.4]  p=nan
+R3   30_35 vs <25 degC, 2022-2026 (same 25 sensors)  -17.5%  [ -20.3,  -14.6]  p=nan
+R3   ge35 vs <25 degC, 2022-2026 (same 25 sensors)  -33.2%  [ -38.1,  -27.9]  p=nan
+R3 test >=35 degC, 2022-26 vs 2015-19: -5.5 points, p=0.0860
+R4 continuous: +0.49 per 10 points, p=0.215
+R4   canopy 0-5% (main)                             -16.8%  [ -20.5,  -13.0]  p=nan
+R4   canopy 5-10% (main)                            -13.5%  [ -16.5,  -10.5]  p=0.1279
+R4   canopy 10-20% (main)                           -10.2%  [ -13.5,   -6.8]  p=0.0022
+R4   canopy 20-30% (main)                           -11.2%  [ -13.8,   -8.4]  p=0.0045
+R4   canopy 30+% (main)                             -11.9%  [ -14.3,   -9.3]  p=0.0082
+ROB  R1 heat effect, excl. Jan-Feb 2022 (Omicron)   -12.5%  [ -14.8,  -10.1]  p=0.0000
+R4   canopy 0-5% (excl. Jan-Feb 2022 (Omicron))     -17.3%  [ -21.0,  -13.4]  p=nan
+R4   canopy 5-10% (excl. Jan-Feb 2022 (Omicron))    -13.9%  [ -16.8,  -10.8]  p=0.1067
+R4   canopy 10-20% (excl. Jan-Feb 2022 (Omicron))   -10.7%  [ -13.9,   -7.5]  p=0.0018
+R4   canopy 20-30% (excl. Jan-Feb 2022 (Omicron))   -11.7%  [ -14.3,   -9.0]  p=0.0048
+R4   canopy 30+% (excl. Jan-Feb 2022 (Omicron))     -12.2%  [ -14.6,   -9.6]  p=0.0060
+ROB  R1 heat effect, stricter heat: 95th percentile  -15.6%  [ -18.5,  -12.5]  p=0.0000
+R4   canopy 0-5% (stricter heat: 95th percentile)   -20.7%  [ -25.0,  -16.1]  p=nan
+R4   canopy 5-10% (stricter heat: 95th percentile)  -17.4%  [ -20.9,  -13.6]  p=0.1867
+R4   canopy 10-20% (stricter heat: 95th percentile)  -13.8%  [ -17.7,   -9.7]  p=0.0047
+R4   canopy 20-30% (stricter heat: 95th percentile)  -14.7%  [ -18.0,  -11.2]  p=0.0076
+R4   canopy 30+% (stricter heat: 95th percentile)   -15.6%  [ -18.7,  -12.3]  p=0.0208
+saved analysis/output/melbourne_final

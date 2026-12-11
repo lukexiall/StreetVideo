@@ -6,5 +6,5 @@ AUD_per_km_low,1.018
 AUD_per_km_central,1.349
 AUD_per_km_high,1.68
 seasons,2009-2026
-normal_hourly_passes_all,65504.0
-normal_hourly_passes_bare,22532.0
+normal_hourly_passes_all,65334.0
+normal_hourly_passes_bare,22472.0

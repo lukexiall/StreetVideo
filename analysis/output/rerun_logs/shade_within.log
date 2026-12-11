@@ -1,0 +1,12 @@
+sensors 100, rows 360240; within-sensor SD of shade across hours 0.163
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/models/_result_accessor_mixin.py:252: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diagonal(covariance.vcov))
+any shade              heat x any_shade10          0.54 log-pts per 10 pts shade (se 0.19) p=0.0034
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/models/_result_accessor_mixin.py:252: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diagonal(covariance.vcov))
+tree-only + building   heat x tree_only_shade10    0.36 log-pts per 10 pts shade (se 0.22) p=0.1092
+tree-only + building   heat x bldg_shade10         0.52 log-pts per 10 pts shade (se 0.18) p=0.0040
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/models/_result_accessor_mixin.py:252: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diagonal(covariance.vcov))
+tree shade only term   heat x tree_shade10        -0.52 log-pts per 10 pts shade (se 0.28) p=0.0620
+saved

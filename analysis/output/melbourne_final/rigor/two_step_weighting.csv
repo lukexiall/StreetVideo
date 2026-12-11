@@ -1,4 +1,4 @@
 weighting,bare_penalty_logpts,perm_p
-equal (each location once),-5.880582844555809,0.0023
-inverse variance,-1.6841254975983933,0.1902
-usual pedestrian volume,-2.357596622147579,0.1399
+equal (each location once),-5.298964520153484,0.0081
+inverse variance,-1.2192124375480033,0.3367
+usual pedestrian volume,-2.201748252634632,0.1907

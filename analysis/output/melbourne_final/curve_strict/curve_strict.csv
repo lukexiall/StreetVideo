@@ -1,5 +1,5 @@
 design,n_sensor_hours,change_0_to_20,ci_0_to_20,p_0_to_20,change_20_to_45,ci_20_to_45,p_20_to_45,nonlinear_p
-A matched strata (main),301467,7.91,3.4 to 12.4,0.0005,-2.06,-4.2 to 0.1,0.062,8e-05
-B two-way FE (date-hour; sensor x year-month x hour),809376,7.32,2.1 to 12.5,0.0058,-2.17,-4.5 to 0.1,0.0626,8e-05
-C two-way FE + 5D and building shade,809376,5.28,1.2 to 9.3,0.0105,-1.02,-2.6 to 0.6,0.2217,0.00339
-"D two-way FE, time-matched canopy",809376,6.99,2.5 to 11.4,0.0021,-2.42,-5.0 to 0.2,0.065,0.00077
+A matched strata (main),360240,7.34,2.8 to 11.9,0.0015,-2.19,-4.4 to 0.1,0.0573,0.00011
+B two-way FE (date-hour; sensor x year-month x hour),1059018,5.96,1.0 to 10.9,0.0185,-1.65,-3.8 to 0.5,0.1349,5e-05
+C two-way FE + 5D and building shade,1059018,4.18,0.3 to 8.1,0.0365,-0.61,-2.3 to 1.0,0.4694,0.00496
+"D two-way FE, time-matched canopy",1059018,5.88,1.5 to 10.2,0.008,-1.92,-4.2 to 0.4,0.1041,0.00077

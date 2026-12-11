@@ -1,0 +1,11 @@
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/models/_result_accessor_mixin.py:252: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diagonal(covariance.vcov))
+{'measure': 'fp_sameside_segment', 'est': np.float64(-0.007829119278561213), 'se': np.float64(0.005089360638978059), 'p': np.float64(0.12396779796568569), 'sensors': 48, 'sensors_change_ge5': 26, 'sensors_change_ge10': 11, 'n_obs': 278116}
+/usr/local/lib/python3.13/site-packages/pyfixest/estimation/models/_result_accessor_mixin.py:252: RuntimeWarning: invalid value encountered in sqrt
+  se = np.sqrt(np.diagonal(covariance.vcov))
+{'measure': 'fp_sameside_50m', 'est': np.float64(-0.006606043354176094), 'se': np.float64(0.004656169155280798), 'p': np.float64(0.15596544013728808), 'sensors': 48, 'sensors_change_ge5': 22, 'sensors_change_ge10': 13, 'n_obs': 278116}
+{'measure': 'fp_bothsides_50m', 'est': np.float64(-0.013082857642998835), 'se': np.float64(0.008225771800330729), 'p': np.float64(0.11172850924410516), 'sensors': 48, 'sensors_change_ge5': 24, 'sensors_change_ge10': 6, 'n_obs': 278116}
+            measure    est    se     p  sensors  sensors_change_ge5  sensors_change_ge10  n_obs  pp_per_10     lo    hi
+fp_sameside_segment -0.008 0.005 0.124       48                  26                   11 278116     -0.783 -1.780 0.215
+    fp_sameside_50m -0.007 0.005 0.156       48                  22                   13 278116     -0.661 -1.573 0.252
+   fp_bothsides_50m -0.013 0.008 0.112       48                  24                    6 278116     -1.308 -2.921 0.304

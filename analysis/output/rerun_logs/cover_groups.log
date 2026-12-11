@@ -1,0 +1,5 @@
+                 group  n  heat_effect_pct  diff_logpts     p
+shaded_uncovered (ref) 52          -11.707        0.000   NaN
+          bare_covered 15          -15.107       -3.926 0.042
+        bare_uncovered 19          -13.696       -2.278 0.331
+        shaded_covered 13          -10.540        1.313 0.477

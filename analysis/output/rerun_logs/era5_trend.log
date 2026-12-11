@@ -1,0 +1,20 @@
+balanced sensors: 25
+T0 baseline (same 25 sensors)                  >=35 loss 2015-19  -28.3% -> 2022-26  -32.1% | change   -5.5 log-pts p=0.1806
+T1 weekday commute hours (08-09, 17-18)        >=35 loss 2015-19  -20.1% -> 2022-26  -28.1% | change  -10.5 log-pts p=0.1096
+T1 weekday other hours (10-16)                 >=35 loss 2015-19  -24.7% -> 2022-26  -33.2% | change  -12.0 log-pts p=0.0202
+T1 weekends                                    >=35 loss 2015-19  -40.7% -> 2022-26  -34.5% | change    9.8 log-pts p=0.0942
+mean temperature in >=35 hours: {'early': 37.6, 'late': 36.99, 'mid': 37.49} | hours: {'early': 185, 'late': 121, 'mid': 238}
+T2 + degrees above 35 (common slope)           >=35 loss 2015-19  -21.4% -> 2022-26  -27.1% | change   -7.6 log-pts p=0.0376
+T2 + degrees above 35 (slope by period)        >=35 loss 2015-19  -23.1% -> 2022-26  -21.6% | change    1.9 log-pts p=0.6777
+   slope above 35 per degC (log-pts): 2015-19 -3.0, change 2022-26 -4.9 (p=0.000), change 2009-14 -0.5 (p=0.594)
+   implied 2022-26 minus 2015-19 at 36 degC: -3.0 log-pts
+   implied 2022-26 minus 2015-19 at 38 degC: -12.8 log-pts
+   implied 2022-26 minus 2015-19 at 40 degC: -22.5 log-pts
+T3 drop Jan-Feb 2022 (Omicron)                 >=35 loss 2015-19  -28.3% -> 2022-26  -32.2% | change   -5.6 log-pts p=0.1770
+T3 drop all of 2022                            >=35 loss 2015-19  -28.1% -> 2022-26  -32.0% | change   -5.6 log-pts p=0.1731
+T4 rain placebo: rain x period                 >=35 loss 2015-19  -27.8% -> 2022-26  -31.9% | change  -11.8 log-pts p=0.0018
+   rain effect 2015-19 -5.0%, 2022-26 -15.6%; >=35 x late with rain control -5.9 log-pts p=0.1492
+   band 25_30 x late: -0.5 log-pts p=0.6269
+   band 30_35 x late: -2.4 log-pts p=0.1170
+T5 all sensors active in each period           >=35 loss 2015-19  -28.0% -> 2022-26  -32.2% | change   -6.0 log-pts p=0.1469
+saved

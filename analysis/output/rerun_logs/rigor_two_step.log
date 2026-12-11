@@ -1,0 +1,9 @@
+equal (each location once)    -5.30 log-pts  permutation p = 0.0081
+inverse variance              -1.22 log-pts  permutation p = 0.3367
+usual pedestrian volume       -2.20 log-pts  permutation p = 0.1907
+                 median_shaded  median_bare  count_shaded  count_bare volume_range
+volume_quartile                                                                   
+Q1 quietest              -13.3        -19.7            17           8       10-201
+Q2                       -14.4        -17.7            16           9      204-441
+Q3                        -9.5        -14.8            18           7      447-849
+Q4 busiest               -13.0        -10.1            14          11     881-2832

@@ -1,0 +1,8 @@
+         comparison    est     lo     hi     p
+        fp estimate -3.789 -6.682 -0.895 0.010
+       b50 estimate -3.317 -6.336 -0.297 0.031
+      b100 estimate  0.715 -2.057  3.487 0.613
+      b250 estimate -0.080 -2.671  2.512 0.952
+ footpath minus b50 -0.472 -2.228  1.285 0.599
+footpath minus b100 -4.504 -7.485 -1.522 0.003
+footpath minus b250 -3.709 -6.726 -0.691 0.016

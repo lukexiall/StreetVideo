@@ -1,0 +1,18 @@
+balanced: 25 | device/location change: [5, 6, 11, 14, 17, 29, 39] | pushbox only: [19, 20, 23, 30, 31]
+      5 Princes Bridge: Replace with: 00:6e:02:01:9e:54
+      6 Flinders Underpass - Myki Barriers: Upgraded on 8/09/21
+     11 Docklands Waterfront City Building Side: Device has been replaced with new sensor on 22/03/2019
+     14 Sandridge Bridge: Sensor relocated to sensor ID 25 on 2/10/2019
+     17 Collins Place (South): Device upgraded in 26/02/2020
+     19 Chinatown-Swanston St (North): Pushbox Upgrade, 20/07/2023
+     20 Chinatown-Lt Bourke St (South): Pushbox Upgrade, 20/07/2023
+     23 Spencer St-Collins St (South): Pushbox Upgrade, 25/07/2023
+     29 St Kilda Rd-Alexandra Gardens: sensor upgraded from laser to 3D on 19/12/2019
+     30 Lonsdale St (South): Pushbox Upgrade, 20/07/2023
+     31 Lygon St (West): Pushbox Upgrade, 25/07/2023
+     39 Alfred Place: In 4/12/2019 sensor upgraded
+D0 all 25 sensors                                    n=25 | >=35:  -28.0% ->  -31.7% | change   -5.2 log-pts (se 4.1) p=0.2010
+D1 without 7 device/location changes                 n=18 | >=35:  -25.6% ->  -30.0% | change   -6.0 log-pts (se 3.7) p=0.1010
+D2 without device changes and pushbox upgrades       n=13 | >=35:  -25.7% ->  -30.7% | change   -6.9 log-pts (se 4.0) p=0.0841
+D3 only the 7 changed sensors                        n= 7 | >=35:  -34.2% ->  -36.4% | change   -3.4 log-pts (se 7.5) p=0.6515
+saved
