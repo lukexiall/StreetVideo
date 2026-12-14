@@ -163,8 +163,8 @@ def drop_rows(rows, starts):
 # ------------------------------------------------------------------ title
 t = doc.add_paragraph(); r = t.add_run('Supplementary Material'); r.bold = True
 t = doc.add_paragraph(); r = t.add_run('Nonlinear associations between footpath tree canopy and pedestrian counts in extreme heat: Evidence from Melbourne')
-para('Section S1 describes the data. Section S2 gives methods that are summarised in the main text. Sections S3 to S5 report '
-     'additional results, Section S6 contains the supplementary figures and Section S7 describes the code. Tables and figures are '
+para('Section S1 describes the data. Section S2 gives methods that are summarised in the main text. Sections S3 and S4 report '
+     'additional results, Section S5 contains the supplementary figures and Section S6 describes the code. Tables and figures are '
      'numbered in the order in which the main text cites them.')
 
 # ------------------------------------------------------------------ S1
@@ -186,9 +186,7 @@ S1 = [['Data', 'Source and coverage', 'Processing'],
        'Footpath polygons were merged into connected pieces (0.3 m buffer). The piece nearest each sensor, clipped to its road segment buffered by 20 m, is the counted side. Canopy share is canopy area divided by footpath area.'],
       ['Built environment', 'City of Melbourne CLUE 2024, 2023 building footprints, footpaths, road segments, corridors and café seats; Public Transport Victoria GTFS stops',
        '5D measures, building cover and building shade (main text, Section 2.2).'],
-      ['Tree heights', 'City of Melbourne 3D point cloud, May 2018, 7.5 cm ground sampling', 'Section S2.5.'],
-      ['Adelaide observations', 'Xia et al. (2026); Bureau of Meteorology station 023000 (West Terrace)',
-       '100 segments of about 20 m on four streets; 108 days from 21 July 2025 to 8 January 2026; 2,700 twenty-minute sessions (four with no pedestrians); 138,873 pedestrian records. Daily maximum, 09:00 and 15:00 temperature and rainfall. Segment canopy (2022) from the study segment table.']]
+      ['Tree heights', 'City of Melbourne 3D point cloud, May 2018, 7.5 cm ground sampling', 'Section S2.5.']]
 table('Table S1', 'Data sources and processing.', S1, [3.2, 5.4, 7.4])
 
 # ------------------------------------------------------------------ S2
@@ -268,18 +266,7 @@ H('S2.7 Warming scenarios', 2)
 para('The number of fewer counted passes per summer sums, over the temperature bands, the hours in each band times the band '
      'estimate times the summed usual hourly count of all sensors (65,334 passes). Warming adds 1, 1.5, 2 or 3 °C to every hour of the 17 complete summers from 2009/10 to 2025/26 and '
      'assumes that pedestrians respond to each band as they do now. Passes are not unique people, and the scenarios are '
-     'illustrative (Table S15).')
-H('S2.8 Adelaide models', 2)
-para('The Adelaide models use segment × season × window fixed effects, controls for weekend, rain (> 0.2 mm), school '
-     'holidays (27 September to 12 October 2025 and from 13 December 2025) and public holidays, and date-clustered errors. '
-     'A hot day has a Bureau of Meteorology daily maximum of 30 °C or more (14 observation days). Session temperature is the '
-     '09:00 reading for the morning window and the 15:00 reading otherwise. Lingering is the log of observed segment '
-     'duration, reported as a time ratio. For the 5D check, each of the nine measures of Xia et al. (2026) was standardised '
-     'and interacted with hot days.')
-para('For the scale comparison (Table S13, Panel B), 20 m segments were placed along a straight centreline of each street (DIT road '
-     'centrelines). The placement whose canopy in the DEW 2022 urban canopy map (0.5 m) best matched the observed segment '
-     'canopy was kept (r = 0.81 for Hindley, 0.61 for Gouger, 0.58 for Hutt and 0.51 for Melbourne Street; 0.77 overall). '
-     'A second placement anchored Gouger Street at the published coordinate of its first segment.')
+     'illustrative (Table S14).')
 
 # ------------------------------------------------------------------ S3 Melbourne results
 H('S3 Additional Melbourne results', 1)
@@ -373,40 +360,28 @@ panels('Table S12', 'Robustness of the bare-footpath difference and covered site
     ('Panel A. Designs, inference and specification curve', s17, [7.6, 2.6, 3.2, 2.6]),
     ('Panel B. Covered sites and overhead cover', s18, [7.6, 1.4, 2.6, 2.6, 1.8])],
     'Log-points; bare = less than 10% canopy. Panel A: “5D” in the design rows means the eight single-scale built-environment measures listed in the Table S10 note. Time-matched rows by period count the sensors that contribute to the estimate in that period. Location-level rows give permutation p-values. Median per-sensor heat effect by quartile of usual volume (shaded vs bare, log-points): quietest (10–201 passes per hour) −13.3 vs −19.7; second (204–441) −14.4 vs −17.7; third (447–849) −9.5 vs −14.8; busiest (881–2,832) −13.0 vs −10.1. Panel B: difference rows in the first block compare bare with other footpaths. Overhead cover is detected from the 2018 point cloud (Section S2.5). One sensor has no cover estimate, so the four groups sum to 99. 28 sensors had at least 25% cover, including 15 of the 34 low-canopy sensors with a cover estimate.')
-panels('Table S13', 'Difference between canopy-measurement scales in Melbourne and Adelaide.', [
-    ('Panel A. Melbourne', T['S12b'], [6.4, 2.6, 4.2, 2.8]),
-    ('Panel B. Adelaide', T['S15'], [5.2, 2.4, 3.2, 2.4, 2.8])],
-    'Log-points. Panel A: low canopy = the 35 sensors with the least canopy at each scale; stacked model (Table S2). Correlation of footpath canopy with the canopy share of all land within 50, 100 and 250 m: 0.65, 0.54 and 0.33. Linear slopes per standard deviation of canopy (log-points): footpath 0.83 (p = 0.21), 50 m 0.74 (p = 0.35), 100 m −0.15 (p = 0.86), 250 m 0.58 (p = 0.48). Of the 35 sensors with the least footpath canopy, 28, 25 and 18 were also among the 35 lowest within 50, 100 and 250 m; the 35 lowest at 50, 100 and 250 m had median footpath canopy of 2.5%, 3.6% and 8.7%. Panel B: low canopy = the 52 segments with the least canopy at each scale; stacked Poisson model with segment × season × window fixed effects and date-clustered errors. Segment placement is described in Section S2.8. With four streets, low-canopy sets at 100–250 m largely coincide with whole streets, so the scales cannot be separated. In the free fit, the 100 m and 250 m measures select the same 52 segments, so their estimates are identical.')
-
-# ------------------------------------------------------------------ S4 Adelaide
-H('S4 Additional Adelaide results', 1)
-s21 = [r[:] for r in T['S13']]
-s21[2][0] = 'Each of 14 hot days, one at a time (range)'
-s21.insert(4, ['8 Jan 2026 (Hindley, max 43.3 °C; hottest day)', '−16.7', '0.054', '+8.9', '0.043'])
-panels('Table S14', 'Adelaide models and leave-one-out checks.', [
-    ('Panel A. Models', [r for r in T['S11'] if 'GVI' not in r[1]], [5.6, 5.2, 3.0, 2.2]),
-    ('Panel B. Leave-one-out checks, % change in volume', s21, [5.4, 3.0, 2.8, 2.8, 2.0])],
-    'Segment × season × window fixed effects with controls and date-clustered errors (Section S2.8). Panel A: volume is the % change in session count (Poisson); lingering is the % change in duration (time ratio − 1). In summer, shaded segments had on average 29.5 pedestrians per 20-minute session on other days and 42.1 on hot days; bare segments had 64.4 and 68.8. Median lingering was 18.4 s on other days and 15.6–15.7 s on hot days in both groups. Panel B: the low-canopy estimate stayed negative when any single hot day was dropped but lost significance without 7 January 2026 on Hindley Street; the canopy gradient was more stable.')
+table('Table S13', 'Difference between canopy-measurement scales.', T['S12b'], [6.4, 2.6, 4.2, 2.8],
+      'Log-points. Low canopy = the 35 sensors with the least canopy at each scale; stacked model (Table S2). Correlation of footpath canopy with the canopy share of all land within 50, 100 and 250 m: 0.65, 0.54 and 0.33. Linear slopes per standard deviation of canopy (log-points): footpath 0.83 (p = 0.21), 50 m 0.74 (p = 0.35), 100 m −0.15 (p = 0.86), 250 m 0.58 (p = 0.48). Of the 35 sensors with the least footpath canopy, 28, 25 and 18 were also among the 35 lowest within 50, 100 and 250 m; the 35 lowest at 50, 100 and 250 m had median footpath canopy of 2.5%, 3.6% and 8.7%.')
 
 # ------------------------------------------------------------------ S5 warming
-H('S5 Warming scenarios', 1)
+H('S4 Warming scenarios', 1)
 s23 = [r[:3] for r in T['S10']]
 s23[0] = ['Scenario', 'Hours 25–30 / 30–35 / ≥ 35 °C', 'Fewer counted passes']
-table('Table S15', 'Uniform-warming scenarios.', s23, [3.4, 5.0, 4.2],
+table('Table S14', 'Uniform-warming scenarios.', s23, [3.4, 5.0, 4.2],
       'Per summer, 100 sensors, 08:00–18:59, November–March. Methods and assumptions are in Section S2.7. See also Figure S4.')
 
 # ------------------------------------------------------------------ S6 figures
-H('S6 Supplementary figures', 1)
+H('S5 Supplementary figures', 1)
 figure('Figure S1', 'Fewer pedestrians per 100 in a usual hour on bare (< 10% canopy) and shaded footpaths, (a) by temperature band and (b) by time in extreme-heat hours. Values are in Table S8.', f'{FIGDIR}/FigS1_gap_by_temperature_and_time.png')
 figure('Figure S2', 'Sun test: fewer pedestrians per 100 in a usual hour on bare and shaded footpaths, by thirds of direct solar radiation in extreme-heat hours. The difference between the sunny and cloudy gaps was not significant (p = 0.43; Table S11).', f'{FIGDIR}/FigS2_sun_test.png', 14)
 figure('Figure S3', 'Specification curve: difference between bare and shaded footpaths in extreme heat in 96 models (log-points, 95% CI). Gold = p < 0.05; circle = main model. The lower panel shows the choices in each model.', f'{FIGDIR}/FigS3_specification_curve.png')
-figure('Figure S4', 'Uniform-warming scenarios: fewer counted passes in hours of 25 °C or more per summer across 100 sensors. Values are in Table S15.', f'{FIGDIR}/FigS4_warming_scenarios.png')
+figure('Figure S4', 'Uniform-warming scenarios: fewer counted passes in hours of 25 °C or more per summer across 100 sensors. Values are in Table S14.', f'{FIGDIR}/FigS4_warming_scenarios.png')
 
 # ------------------------------------------------------------------ S7 code
-H('S7 Code and reproducibility', 1)
+H('S6 Code and reproducibility', 1)
 para('All Melbourne analyses run from open data with Python (pandas, geopandas, pyfixest, shapely, laspy and rasterio); the '
-     'multilevel model uses R (glmmTMB). Exclusion flags per sensor are provided as a CSV file with the code. Adelaide observation data and the analysis '
-     'code are available from the corresponding author on reasonable request.')
+     'multilevel model uses R (glmmTMB). Exclusion flags per sensor are provided as a CSV file with the code. The analysis code is available from the '
+     'corresponding author on reasonable request.')
 para('The main pipeline (download, data checks, canopy, footpath canopy, main '
      'results and canopy change within sensors) is run_melbourne.py. Supplementary results come from the following scripts: '
      'thresholds, displacement and placebo (Table S4), melbourne_checks.py; change over time and equipment checks '
@@ -415,9 +390,9 @@ para('The main pipeline (download, data checks, canopy, footpath canopy, main '
      'glmm_export.py and glmm_fit.R; 5D measures and location types (Table S10), fived_controls.py and fived_v2.py; shadow '
      'model, tree heights and sun test (Table S11), shadow_model.py, shade_within.py, tree_height.py, '
      'download_pointcloud_tiles.py and sun_test.py; robustness and covered sites (Table S12), rigor_checks.py, '
-     'rigor_two_step.py, covered_sites_checks.py and awning_pointcloud.py; measurement scale (Table S13), scale_difference.py and '
-     'adelaide_scale.py; specification curve (Figure S3), spec_curve.py; Adelaide models (Table S14), adelaide_heat.py; '
-     'warming scenarios (Table S15), value_and_future.py; supplementary figures, supplement_figures.py.')
+     'rigor_two_step.py, covered_sites_checks.py and awning_pointcloud.py; measurement scale (Table S13), scale_difference.py; '
+     'specification curve (Figure S3), spec_curve.py; '
+     'warming scenarios (Table S14), value_and_future.py; supplementary figures, supplement_figures.py.')
 
 doc.core_properties.title = 'Supplementary Material'
 doc.core_properties.comments = ''
