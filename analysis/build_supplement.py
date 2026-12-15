@@ -172,7 +172,7 @@ H('S1 Data', 1)
 para('Table S1 lists each data source, its coverage and how it was processed. The main text (Section 2.1) describes the study '
      'area and the analysis sample.')
 S1 = [['Data', 'Source and coverage', 'Processing'],
-      ['Pedestrian counts', 'City of Melbourne Pedestrian Counting System; hourly, 2009–2026, from three files: the 2009–2022 archive (ends on 31 October 2022), counts for 1 November 2022 to 31 December 2024 (released in December 2026) and the current file',
+      ['Pedestrian counts', 'City of Melbourne Pedestrian Counting System; hourly, 2009–2026, from three files: the 2009–2022 archive (ends on 31 October 2022), counts for 1 November 2022 to 31 December 2024 (obtained from the City of Melbourne on 11 December 2026) and the current file',
        '100 outdoor sensors of 134 with coordinates; 34 indoor sensors excluded. Outdoor sensors with records: 25 in 2009–2014, 48 in 2015–2019 and 100 in 2022–2026. Sensors are mounted overhead and count passes by direction. An hour with no passes is recorded as zero.'],
       ['Analysis sample', 'Derived from the counts',
        'November–March, 08:00–18:59. Excludes 1 March 2020 to 31 December 2021, Victorian public holidays and sensor-days with zero counts throughout the daytime window. 1,059,018 sensor-hours on 2,230 days.'],
