@@ -21,7 +21,7 @@ import pandas as pd
 RES, OUT = sys.argv[1:3]
 SPEC = f"{RES}/spec_curve/spec_curve.csv"
 os.makedirs(OUT, exist_ok=True)
-plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10})
+plt.rcParams.update({"font.family": "Liberation Sans", "font.size": 10, "axes.unicode_minus": False})
 INK, MUTED, GRID, BARE, SHADE = "#1a1a1a", "#5f5f5f", "#e3e3e3", "#c08a00", "#1f8a5b"
 
 
@@ -61,11 +61,11 @@ def paired(ax, labels, bare, shaded, notes, ymax):
 # Figure S1: gap by temperature band and by time in extreme-heat hours (Table S8)
 fig, (a, b) = plt.subplots(1, 2, figsize=(180 / 25.4, 90 / 25.4), gridspec_kw={"width_ratios": [3, 5]})
 tb = pd.read_csv(f"{RES}/shade_when/shade_by_temperature.csv").set_index("band").loc[["25-30 degC", "30-35 degC", "35 degC and above"]]
-paired(a, ["25–30 °C", "30–35 °C", "≥ 35 °C"], tb.bare_loss.values, tb.shaded_loss.values, gaps(tb), 42)
+paired(a, ["25-30 °C", "30-35 °C", "≥ 35 °C"], tb.bare_loss.values, tb.shaded_loss.values, gaps(tb), 42)
 a.set_ylabel("Fewer pedestrians per 100\nin a usual hour", color=MUTED)
 a.set_title("a  By temperature band", loc="left", fontsize=10, color=INK)
 tt = pd.read_csv(f"{RES}/shade_when/shade_when.csv").set_index("group").loc[["weekday", "weekend", "morning 08-11", "midday 12-15", "afternoon 16-18"]]
-paired(b, ["Weekday", "Weekend", "Morning\n08–11", "Midday\n12–15", "Afternoon\n16–18"],
+paired(b, ["Weekday", "Weekend", "Morning\n08-11", "Midday\n12-15", "Afternoon\n16-18"],
        tt.bare_loss.values, tt.shaded_loss.values, gaps(tt), 28)
 b.set_title("b  Extreme-heat hours, by time", loc="left", fontsize=10, color=INK)
 h, l = b.get_legend_handles_labels()
