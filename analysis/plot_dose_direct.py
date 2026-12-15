@@ -17,7 +17,7 @@ import pandas as pd
 IN, OUT = sys.argv[1:3]
 os.makedirs(OUT, exist_ok=True)
 res = pd.read_csv(f"{IN}/dose_response.csv")
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#e3e3e3", "pdf.fonttype": 42})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#e3e3e3", "pdf.fonttype": 42, "axes.unicode_minus": False})
 INK, MUTED, GRID, BARE, SHADE = "#1a1a1a", "#5f5f5f", "#e3e3e3", "#c08a00", "#00805a"
 fig, ax = plt.subplots(figsize=(140 / 25.4, 85 / 25.4))
 x = np.r_[21, res.mid.values]

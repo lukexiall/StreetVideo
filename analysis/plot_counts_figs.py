@@ -41,10 +41,10 @@ fig.tight_layout(); fig.savefig(f"{OUT}/fig2_counts_by_temperature.png", dpi=600
 # pooled model (same as Table 2): band x period estimates from analysis/trend_pooled_bands.py
 r3 = pd.read_csv(f"{RES}/trend_pooled/pooled_band_period.csv")
 fig, ax = plt.subplots(figsize=(6.8, 3.8))
-cols = {"2009-2014": "#b9b9b9", "2015-2019": "#7d7d7d", "2022-2026": "#262626"}
+cols = {"2015-2019": "#9a9a9a", "2022-2026": "#262626"}
 for k, (per, col) in enumerate(cols.items()):
     d = r3[r3.period == per].set_index("band").loc[["25_30", "30_35", "ge35"]]
-    xx = np.arange(3) + (k - 1) * 0.22
+    xx = np.arange(3) + (k - 0.5) * 0.24
     ax.errorbar(xx, d.pct, yerr=[d.pct - d.lo, d.hi - d.pct], fmt="o", color=col, ms=5, elinewidth=1.3, capsize=0,
                 label=per)
     ax.text(xx[-1], d.lo.iloc[-1] - 1.2, f"{d.pct.iloc[-1]:.0f}%", ha="center", va="top", fontsize=8, color=INK)

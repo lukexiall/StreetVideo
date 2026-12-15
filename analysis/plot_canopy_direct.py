@@ -25,7 +25,7 @@ curve = pd.read_csv(f"{RES}/reviewer/R1_canopy_curve.csv")
 bands = pd.read_csv(f"{RES}/R4_canopy_bands.csv")
 cuts = pd.read_csv(f"{RES}/reviewer/R1_cutpoints.csv")
 
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#e3e3e3", "pdf.fonttype": 42})
+plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#e3e3e3", "pdf.fonttype": 42, "axes.unicode_minus": False})
 INK, MUTED, GRID, BARE, SHADE = "#1a1a1a", "#5f5f5f", "#e3e3e3", "#c08a00", "#00805a"
 fig = plt.figure(figsize=(190 / 25.4, 95 / 25.4))
 gs = fig.add_gridspec(1, 2, width_ratios=[1.6, 1], wspace=0.35)
